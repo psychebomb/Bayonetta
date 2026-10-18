@@ -1,10 +1,10 @@
-﻿using RoR2;
-using UnityEngine;
-using EntityStates.Merc;
-using BayoMod.Survivors.Bayo.SkillStates;
+﻿using BayoMod.Characters.Bayo;
 using BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates;
 using BayoMod.Survivors.Bayo;
-using BayoMod.Characters.Bayo;
+using BayoMod.Survivors.Bayo.SkillStates;
+using EntityStates.Merc;
+using RoR2;
+using UnityEngine;
 
 namespace BayoMod.Characters.Survivors.Bayo.SkillStates
 {
@@ -37,7 +37,15 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates
             forwardDir.y = 0f;
             hitboxGroupName = "HeelGroup";
             hitboxName = "HeelHitbox";
-            ReplacePrefab2(BayoAssets.heels, BayoAssets.heels2, BayoArtVFX.heelsf);
+            handEffect = false;
+            ReplacePrefabs(BayoAssets.heels, BayoAssets.heels2);
+            fireEffect = BayoArtVFX.heelsf;
+            elecEffect = BayoArtVFX.heelse;
+            SkinDef curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
+            if (curSkin == BayoSurvivor.artSkin)
+            {
+                muzzleString = "muzrf";
+            }
 
             characterDirection.forward = forwardDir;
             m2Refund = true;
@@ -53,7 +61,7 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates
                 new Keyframe(1.72f, 0f)
             });
 
-            PlayAnimation("Body", "HeelSlide", playbackRateParam, 0.52f);
+            PlayCrossfade("Body", "HeelSlide", playbackRateParam, 0.52f, 0.25f);
             exitToStance = true;
 
             Vector3 vec = forwardDir;

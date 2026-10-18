@@ -13,6 +13,8 @@ namespace BayoMod.Modules.Components
         private Timer timer;
         private ProjectileOverlapAttack poa;
         private ShakeEmitter shakeEmitter;
+
+        private bool fired = false;
         //private int id = 0;
 
         void Start()
@@ -30,6 +32,11 @@ namespace BayoMod.Modules.Components
         {
             if (timer.stopwatch >= startTime && timer.stopwatch <= hitboxEnd)
             {
+                if (!fired)
+                {
+                    Util.PlaySound("weave", this.gameObject);
+                    fired = true;
+                }
                 poa.enabled = true;
                 shakeEmitter.enabled = true;
             }

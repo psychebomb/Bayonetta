@@ -10,12 +10,12 @@ PrefabInstance:
     - target: {fileID: 8682106301795867158, guid: aeb1ec46df09db34bb96cc80708ea031,
         type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key1.b
-      value: 0.85490197
+      value: 0.6156863
       objectReference: {fileID: 0}
     - target: {fileID: 8682106301795867158, guid: aeb1ec46df09db34bb96cc80708ea031,
         type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key1.g
-      value: 0.011764706
+      value: 0.007843138
       objectReference: {fileID: 0}
     - target: {fileID: 8682106301795867158, guid: aeb1ec46df09db34bb96cc80708ea031,
         type: 3}
@@ -85,7 +85,7 @@ PrefabInstance:
     - target: {fileID: 8682106301860862191, guid: aeb1ec46df09db34bb96cc80708ea031,
         type: 3}
       propertyPath: m_Name
-      value: m1p4a2
+      value: m1p4ae
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: aeb1ec46df09db34bb96cc80708ea031, type: 3}

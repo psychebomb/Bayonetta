@@ -18,7 +18,9 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
                 earlyExitPercentTime = 0.4f;
                 endDuration = 0.52f;
                 playSwing = 0.34f;
-                ReplacePrefab2(BayoAssets.p4s, BayoAssets.p4s2, BayoArtVFX.p4f);
+                ReplacePrefabs(BayoAssets.p4s, BayoAssets.p4s2);
+                fireEffect = BayoArtVFX.p4f;
+                elecEffect = BayoArtVFX.p4e;
             }
             else
             {
@@ -28,6 +30,8 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
                 endDuration = 0.56f;
                 playSwing = 0.22f;
                 swingEffectPrefab = BayoAssets.p4as;
+                fireEffect = BayoArtVFX.p4af;
+                elecEffect = BayoArtVFX.p4ae;
             }
             holdTime = 0.5f - earlyExitPercentTime;
             gunStr = "muzrh";

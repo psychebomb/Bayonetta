@@ -189,6 +189,19 @@ namespace BayoMod.Survivors.Bayo
             bwings2.AddComponent<WingComponent2>();
             UnityEngine.Object.Destroy(bigExplode.transform.Find("mdlClayBossShattered").gameObject);
             UnityEngine.Object.Destroy(bigExplode.transform.Find("Particles/Goo").gameObject);
+            ShakeEmitter shake = bigExplode.AddComponent<ShakeEmitter>();
+            shake.amplitudeTimeDecay = true;
+            shake.duration = 0.5f;
+            shake.radius = 200f;
+            shake.scaleShakeRadiusWithLocalScale = false;
+            shake.shakeOnStart = false;
+            shake.shakeOnEnable = true;
+            shake.wave = new Wave
+            {
+                amplitude = 4f,
+                frequency = 6f,
+                cycleOffset = 0f
+            };
             ContentAddition.AddEffect(slam);
             ContentAddition.AddEffect(bigExplode);
             //ContentAddition.AddEffect(footstep);
@@ -486,6 +499,7 @@ namespace BayoMod.Survivors.Bayo
             if (_assetBundle.LoadAsset<GameObject>("footproj") != null && _assetBundle.LoadAsset<GameObject>("weavefoot") != null)
             {
                 footProjectilePrefab = _assetBundle.LoadAsset<GameObject>("footproj");
+                ProjectileController proj = footProjectilePrefab.GetComponent<ProjectileController>();
                 footProjectilePrefab.GetComponent<ProjectileController>().ghostPrefab = _assetBundle.CreateProjectileGhostPrefab("weavefoot");
                 WickedWeave ww =footProjectilePrefab.AddComponent<WickedWeave>();
                 ww.startTime = 0.24f;
@@ -505,7 +519,7 @@ namespace BayoMod.Survivors.Bayo
                 };
                 LoopSoundDef loop = ScriptableObject.CreateInstance<LoopSoundDef>();
                 loop.startSoundName = "weaved";
-                footProjectilePrefab.gameObject.GetComponent<ProjectileController>().flightSoundLoop = loop;
+                //footProjectilePrefab.gameObject.GetComponent<ProjectileController>().flightSoundLoop = loop;
                 footProjectilePrefab.GetComponent<ProjectileController>().ghostPrefab.transform.Find("portal/ring").GetComponent<ParticleSystemRenderer>().material = mat;
                 footProjectilePrefab.GetComponent<ProjectileController>().ghostPrefab.transform.Find("portal/hair").GetComponent<ParticleSystemRenderer>().material = mat;
 
@@ -527,7 +541,7 @@ namespace BayoMod.Survivors.Bayo
                 };
                 loop = ScriptableObject.CreateInstance<LoopSoundDef>();
                 loop.startSoundName = "weave";
-                footFast.gameObject.GetComponent<ProjectileController>().flightSoundLoop = loop;
+                //footFast.gameObject.GetComponent<ProjectileController>().flightSoundLoop = loop;
                 footFast.GetComponent<ProjectileController>().ghostPrefab.transform.Find("portal/ring").GetComponent<ParticleSystemRenderer>().material = mat;
                 footFast.GetComponent<ProjectileController>().ghostPrefab.transform.Find("portal/hair").GetComponent<ParticleSystemRenderer>().material = mat;
 
@@ -546,7 +560,7 @@ namespace BayoMod.Survivors.Bayo
                 };
                 loop = ScriptableObject.CreateInstance<LoopSoundDef>();
                 loop.startSoundName = "weaved";
-                fistDown.gameObject.GetComponent<ProjectileController>().flightSoundLoop = loop;
+                //fistDown.gameObject.GetComponent<ProjectileController>().flightSoundLoop = loop;
                 fistDown.GetComponent<ProjectileController>().ghostPrefab.transform.Find("portal/ring").GetComponent<ParticleSystemRenderer>().material = mat;
                 fistDown.GetComponent<ProjectileController>().ghostPrefab.transform.Find("portal/hair").GetComponent<ParticleSystemRenderer>().material = mat;
                 ww = fistDown.GetComponent<WickedWeave>();
@@ -573,7 +587,7 @@ namespace BayoMod.Survivors.Bayo
                 };
                 LoopSoundDef loop = ScriptableObject.CreateInstance<LoopSoundDef>();
                 loop.startSoundName = "weaved";
-                fistProjectilePrefab.gameObject.GetComponent<ProjectileController>().flightSoundLoop = loop;
+                //fistProjectilePrefab.gameObject.GetComponent<ProjectileController>().flightSoundLoop = loop;
                 fistProjectilePrefab.GetComponent<ProjectileController>().ghostPrefab.transform.Find("portal/ring").GetComponent<ParticleSystemRenderer>().material = mat;
                 fistProjectilePrefab.GetComponent<ProjectileController>().ghostPrefab.transform.Find("portal/hair").GetComponent<ParticleSystemRenderer>().material = mat;
 
@@ -595,7 +609,7 @@ namespace BayoMod.Survivors.Bayo
                 };
                 loop = ScriptableObject.CreateInstance<LoopSoundDef>();
                 loop.startSoundName = "weave";
-                fistFast.gameObject.GetComponent<ProjectileController>().flightSoundLoop = loop;
+                //fistFast.gameObject.GetComponent<ProjectileController>().flightSoundLoop = loop;
                 fistFast.GetComponent<ProjectileController>().ghostPrefab.transform.Find("portal/ring").GetComponent<ParticleSystemRenderer>().material = mat;
                 fistFast.GetComponent<ProjectileController>().ghostPrefab.transform.Find("portal/hair").GetComponent<ParticleSystemRenderer>().material = mat;
 
@@ -617,7 +631,7 @@ namespace BayoMod.Survivors.Bayo
                 };
                 loop = ScriptableObject.CreateInstance<LoopSoundDef>();
                 loop.startSoundName = "weave";
-                footForward.gameObject.GetComponent<ProjectileController>().flightSoundLoop = loop;
+                //footForward.gameObject.GetComponent<ProjectileController>().flightSoundLoop = loop;
                 footForward.GetComponent<ProjectileController>().ghostPrefab.transform.Find("portal/ring").GetComponent<ParticleSystemRenderer>().material = mat;
                 footForward.GetComponent<ProjectileController>().ghostPrefab.transform.Find("portal/hair").GetComponent<ParticleSystemRenderer>().material = mat;
             }

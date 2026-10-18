@@ -1,6 +1,9 @@
-﻿using UnityEngine;
-using RoR2;
+﻿using RoR2;
 using RoR2.ConVar;
+using RoR2BepInExPack.GameAssetPaths;
+using TMPro;
+using UnityEngine;
+using UnityEngine.XR;
 
 namespace BayoMod.Survivors.Bayo.Components
 {
@@ -14,6 +17,8 @@ namespace BayoMod.Survivors.Bayo.Components
         }
 
         public WeaponState currentWeapon = WeaponState.Guns;
+        public bool handsFire = false;
+        public bool feetFire = true;
 
         private int RHOpen;
         private int RHGun;
@@ -93,6 +98,14 @@ namespace BayoMod.Survivors.Bayo.Components
             {
                 obj.GetComponent<SkinnedMeshRenderer>().enabled = false;
             }
+        }
+        public void ChangeHands()
+        {
+            handsFire = !handsFire;
+        }
+        public void ChangeFeet()
+        {
+            feetFire = !feetFire;
         }
         private void LateUpdate()
         {

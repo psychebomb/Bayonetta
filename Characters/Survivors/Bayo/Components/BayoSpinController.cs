@@ -11,8 +11,6 @@ namespace BayoMod.Characters.Survivors.Bayo.Components
         private Transform boneTrans;
         private Quaternion baseRotation;
         private float rotateAngle = 0f;
-
-        public CharacterBody bayoBody;
         public bool spin2 = false;
         private bool changedSpin = false;
         private float startRot = 0f;
@@ -55,7 +53,7 @@ namespace BayoMod.Characters.Survivors.Bayo.Components
 
         private void UpdateSpin()
         {
-            spinSpeed = 2f;
+            spinSpeed = 10f;
             startRot = 90f;
             endRot = 450f;
         }

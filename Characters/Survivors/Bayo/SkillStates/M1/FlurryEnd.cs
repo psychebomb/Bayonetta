@@ -1,11 +1,12 @@
-﻿using BayoMod.Survivors.Bayo.SkillStates;
-using RoR2;
-using UnityEngine;
-using EntityStates.Loader;
-using RoR2.Projectile;
-using BayoMod.Survivors.Bayo;
+﻿using BayoMod.Characters.Bayo;
 using BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates;
-using BayoMod.Characters.Bayo;
+using BayoMod.Survivors.Bayo;
+using BayoMod.Survivors.Bayo.Components;
+using BayoMod.Survivors.Bayo.SkillStates;
+using EntityStates.Loader;
+using RoR2;
+using RoR2.Projectile;
+using UnityEngine;
 
 namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
 {
@@ -49,6 +50,8 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
         public bool inAltPath = false;
 
         private bool usingArtSkin = false;
+
+        private bool fireFist = true;
         public GameObject spawnEffect = BayoArtVFX.fireFistSpawn;
 
         CharacterCameraParams camParams;
@@ -85,6 +88,8 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
             if (curSkin == BayoSurvivor.artSkin)
             {
                 usingArtSkin = true;
+                BayoController controller = this.gameObject.GetComponent<BayoController>();
+                fireFist = controller.handsFire;
             }
             else
             {
@@ -133,7 +138,15 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
 
             if (usingArtSkin)
             {
-                projectilePrefab = BayoArtVFX.fireFist;
+                if (fireFist)
+                {
+                    projectilePrefab = BayoArtVFX.fireFist;
+                }
+                else
+                {
+                    projectilePrefab = BayoArtVFX.elecFist;
+                    spawnEffect = BayoArtVFX.elecFistSpawn;
+                }
                 fast = true;
                 fireProj = duration * attackStartPercentTime;
             }

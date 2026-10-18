@@ -34,7 +34,9 @@ namespace BayoMod.Survivors.Bayo.SkillStates
         protected bool clear = true;
         protected GameObject effect = BayoAssets.backs;
         protected GameObject effect2 = BayoAssets.backs2;
-        protected GameObject effect3 = BayoArtVFX.backsf;
+        protected GameObject fireeff = BayoArtVFX.backsf;
+        protected GameObject eleceff = BayoArtVFX.backse;
+
         public override void OnEnter()
         {
             duration = dur;
@@ -51,13 +53,15 @@ namespace BayoMod.Survivors.Bayo.SkillStates
             hitHopVelocity = 4f;
             exitToStance = false;
             fireAge = 0f;
-            StartAimMode(0.5f + duration, false);
+            //StartAimMode(0.5f + duration, false);
             launch = true;
             juggleHop = 2f;
             hitboxGroupName = hgn;
             hitboxName = hbn;
             PlayAnim();
-            ReplacePrefab2(effect, effect2, effect3);
+            ReplacePrefabs(effect, effect2);
+            fireEffect = fireeff;
+            elecEffect = eleceff;
 
             forwardDir = GetAimRay().direction;
             characterDirection.forward = forwardDir;

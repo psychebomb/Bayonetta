@@ -7,6 +7,7 @@ using BayoMod.Characters.Survivors.Bayo.SkillStates.PunishStates;
 using BayoMod.Characters.Survivors.Bayo.SkillStates.ClimaxStates;
 using BayoMod.Survivors.Bayo;
 using BayoMod.Characters.Survivors.Bayo.SkillStates.TrailerStates;
+using BayoMod.Survivors.Bayo.Components;
 
 namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
 {
@@ -15,49 +16,90 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
 
         private BayoTracker tracker;
         private PunishTracker pTracker;
+        private BayoController controller;
         //private ClimaxTracker cTracker;
         private bool fallRemoved = true;
         private GameObject wingPrefab;
         private GameObject wingInstance;
         private GameObject jumpPrefab = BayoAssets.djump;
+
+        private float handWatch = 0f;
+        private float feetWatch = 0f;
+        private bool countHands = false;
+        private bool countFeet = false;
+        private float changeCooldown = 0.3f;
+
         public override void OnEnter()
         {
             //cTracker = GetComponent<ClimaxTracker>();
             pTracker = GetComponent<PunishTracker>();
             tracker = GetComponent<BayoTracker>();
+            controller = GetComponent<BayoController>();
             base.OnEnter();
         }
         public override void FixedUpdate()
         {
             if (tracker) Destroy(tracker);
 
-            if (Util.HasEffectiveAuthority(gameObject) && characterMotor.isGrounded)
+            if (countHands)
             {
-                if (Input.GetKeyDown(Modules.Config.emote1Keybind.Value))
+                handWatch += Time.fixedDeltaTime;
+                if(handWatch >= changeCooldown)
                 {
-                    outer.SetNextState(new Emote1());
-                    return;
+                    handWatch = 0f;
+                    countHands = false;
                 }
-                if (Input.GetKeyDown(Modules.Config.emote2Keybind.Value))
+            }
+            if (countFeet)
+            {
+                feetWatch += Time.fixedDeltaTime;
+                if (feetWatch >= changeCooldown)
                 {
-                    outer.SetNextState(new Emote2());
-                    return;
+                    feetWatch = 0f;
+                    countFeet = false;
                 }
-                if (Input.GetKeyDown(Modules.Config.emote3Keybind.Value))
-                {
-                    outer.SetNextState(new LetsDance2());
-                    return;
-                }
-                if (Input.GetKeyDown(Modules.Config.emote4Keybind.Value))
-                {
-                    outer.SetNextState(new LetsDance());
-                    return;
-                }
+            }
 
-                if (Input.GetKeyDown(Modules.Config.emote5Keybind.Value))
+            if (Util.HasEffectiveAuthority(gameObject))
+            {
+                if (characterMotor.isGrounded)
                 {
-                    outer.SetNextState(new StrutNew());
-                    return;
+                    if (Input.GetKeyDown(Modules.Config.emote1Keybind.Value))
+                    {
+                        outer.SetNextState(new Emote1());
+                        return;
+                    }
+                    if (Input.GetKeyDown(Modules.Config.emote2Keybind.Value))
+                    {
+                        outer.SetNextState(new Emote2());
+                        return;
+                    }
+                    if (Input.GetKeyDown(Modules.Config.emote3Keybind.Value))
+                    {
+                        outer.SetNextState(new LetsDance2());
+                        return;
+                    }
+                    if (Input.GetKeyDown(Modules.Config.emote4Keybind.Value))
+                    {
+                        outer.SetNextState(new LetsDance());
+                        return;
+                    }
+
+                    if (Input.GetKeyDown(Modules.Config.emote5Keybind.Value))
+                    {
+                        outer.SetNextState(new StrutNew());
+                        return;
+                    }
+                }
+                if (Input.GetKeyDown(Modules.Config.emote6Keybind.Value))
+                {
+                    controller.ChangeHands();
+                    countHands = true;
+                }
+                if (Input.GetKeyDown(Modules.Config.emote7Keybind.Value))
+                {
+                    controller.ChangeFeet();
+                    countHands = true;
                 }
 
                 /*
@@ -70,7 +112,7 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
                     }
                 }
                 */
-                
+
                 if (pTracker)
                 {
                     if (pTracker.GetTrackingTarget() != null && inputBank.interact.down)
@@ -80,16 +122,6 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
                     }
                 }
             }
-            /*
-            if (Util.HasEffectiveAuthority(gameObject))
-            {
-                if (Input.GetKeyDown(KeyCode.Alpha6))
-                {
-                    outer.SetNextState(new BatsWithinChargeUp());
-                    return;
-                }
-            }
-            */
 
             if (characterMotor.isGrounded)
             {

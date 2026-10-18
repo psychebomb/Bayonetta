@@ -30,15 +30,15 @@
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
 		<PackageReference Include="BepInEx.Core" Version="5.*" />
-		<PackageReference Include="MMHOOK.RoR2" Version="2025.11.19" />
+		<PackageReference Include="MMHOOK.RoR2" Version="2026.10.8" />
 		<PackageReference Include="R2API.Networking" Version="1.0.4" />
-		<PackageReference Include="R2API.Skins" Version="1.4.4" />
+		<PackageReference Include="R2API.Skins" Version="1.4.10" />
 		<PackageReference Include="R2API.TempVisualEffect" Version="1.0.3" />
-		<PackageReference Include="RiskOfRain2.GameLibs" Version="1.4.0-r.0" />
+		<PackageReference Include="RiskOfRain2.GameLibs" Version="1.5.0-r.1" />
 		<PackageReference Include="UnityEngine.Modules" Version="2021.3.33" />
-		<PackageReference Include="R2API.Core" Version="5.2.0" />
+		<PackageReference Include="R2API.Core" Version="5.3.0" />
 		<PackageReference Include="R2API.Prefab" Version="1.*" />
-		<PackageReference Include="R2API.RecalculateStats" Version="1.6.5" />
+		<PackageReference Include="R2API.RecalculateStats" Version="1.6.6" />
 		<PackageReference Include="R2API.Language" Version="1.*" />
 		<PackageReference Include="R2API.Sound" Version="1.*" />
 	</ItemGroup>

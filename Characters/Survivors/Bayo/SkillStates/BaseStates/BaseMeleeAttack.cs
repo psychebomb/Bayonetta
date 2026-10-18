@@ -11,6 +11,10 @@ using UnityEngine;
 using UnityEngine.Networking;
 using BayoMod.Characters.Survivors.Bayo.SkillStates.Emotes;
 using UnityEngine.AddressableAssets;
+using EntityStates.LunarWisp;
+using BayoMod.Survivors.Bayo.Components;
+using EntityStates.Mage.Weapon;
+using EntityStates.GoldGat;
 
 namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
 {
@@ -78,30 +82,24 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
         protected bool voice = false;
         protected bool durOverride = false;
         protected bool destroyvfx = true;
-
         protected HealthComponent item;
         protected HurtBox itemHurt;
-        private GameObject gunMuz;
+        private GameObject gunMuz = BayoAssets.bulletMuz;
         public bool m2Refund = false;
         private bool refunded = false;
+
+        protected GameObject fireEffect;
+
+        protected GameObject elecEffect;
+
+        protected bool handEffect = false;
         public override void OnEnter()
         {
             base.OnEnter();
+            ChooseArtVFX();
             animator = GetModelAnimator();
             StartAimMode(0.5f + duration, false);
             inHitPause = false;
-
-            SkinDef curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
-            if (curSkin == BayoSurvivor.artSkin)
-            {
-                gunMuz = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Mage/MuzzleflashMageFire.prefab").WaitForCompletion();
-                tracerEffectPrefab = FireEmbers.tracerEffectPrefab;
-            }
-            else
-            {
-                gunMuz = BayoAssets.bulletMuz;
-            }
-
             attack = new OverlapAttack();
             attack.damageType = damageType;
             attack.attacker = gameObject;
@@ -436,6 +434,56 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
             else
             {
                 loopEffectPrefab = pref3;
+            }
+        }
+
+        private void ChooseArtVFX()
+        {
+            SkinDef curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
+            if (curSkin != BayoSurvivor.artSkin)
+            {
+                return;
+            }
+            BayoController controller = this.gameObject.GetComponent<BayoController>();
+            if (handEffect)
+            {
+                if (controller.handsFire)
+                {
+                    if(swingEffectPrefab) swingEffectPrefab = fireEffect;
+                    loopEffectPrefab = fireEffect;
+                    gunMuz = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Mage/MuzzleflashMageFire.prefab").WaitForCompletion();
+                    //tracerEffectPrefab = FireEmbers.tracerEffectPrefab;
+                    tracerEffectPrefab = GoldGatFire.tracerEffectPrefab;
+                }
+                else
+                {
+                    if(swingEffectPrefab) swingEffectPrefab = elecEffect;
+                    loopEffectPrefab = elecEffect;
+                    gunMuz = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Mage/MuzzleflashMageLightning.prefab").WaitForCompletion();
+                    //tracerEffectPrefab = FireEmbers.tracerEffectPrefab;
+                    tracerEffectPrefab = FireLunarGuns.bulletTracerEffectPrefab;
+                    gunEffectPrefab = FireLunarGuns.bulletHitEffectPrefab;
+                }
+            }
+            else
+            {
+                if (controller.feetFire)
+                {
+                    if (swingEffectPrefab) swingEffectPrefab = fireEffect;
+                    loopEffectPrefab = fireEffect;
+                    gunMuz = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Mage/MuzzleflashMageFire.prefab").WaitForCompletion();
+                    //tracerEffectPrefab = FireEmbers.tracerEffectPrefab;
+                    tracerEffectPrefab = GoldGatFire.tracerEffectPrefab;
+                }
+                else
+                {
+                    if (swingEffectPrefab) swingEffectPrefab = elecEffect;
+                    loopEffectPrefab = elecEffect;
+                    gunMuz = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Mage/MuzzleflashMageLightning.prefab").WaitForCompletion();
+                    //tracerEffectPrefab = FireEmbers.tracerEffectPrefab;
+                    tracerEffectPrefab = FireLunarGuns.bulletTracerEffectPrefab;
+                    gunEffectPrefab = FireLunarGuns.bulletHitEffectPrefab;
+                }
             }
         }
     }

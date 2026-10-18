@@ -40,7 +40,9 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates
             voice = true;
             voiceString = "stompabk";
             Util.PlaySound("abk", gameObject);
-            ReplacePrefab2(BayoAssets.abk, BayoAssets.abk2, BayoArtVFX.abkf);
+            ReplacePrefabs(BayoAssets.abk, BayoAssets.abk2);
+            fireEffect = BayoArtVFX.abkf;
+            elecEffect = BayoArtVFX.abke;
             muzzleString = "ABKC";
             playSwing = 0.15f;
             shootRay = GetAimRay();

@@ -48,13 +48,16 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
 
             sound = AkSoundEngine.PostEvent(3782729823, this.gameObject);
             Util.PlaySound("flurry", this.gameObject);
-            ReplacePrefab2(BayoAssets.pflur, BayoAssets.pflur2, BayoArtVFX.pflurf);
+            ReplacePrefabs(BayoAssets.pflur, BayoAssets.pflur2);
 
             SkinDef curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
             if (curSkin == BayoSurvivor.artSkin)
             {
                 gunName = gunName + "art";
             }
+            fireEffect = BayoArtVFX.pflurf;
+            elecEffect = BayoArtVFX.pflure;
+            handEffect = true;
 
             base.OnEnter();
 

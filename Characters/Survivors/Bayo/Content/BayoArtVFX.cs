@@ -1,6 +1,4 @@
-﻿using AK.Wwise;
-using BayoMod.Characters.Survivors.Bayo.SkillStates;
-using BayoMod.Modules;
+﻿using BayoMod.Modules;
 using BayoMod.Modules.Components;
 using BayoMod.Survivors.Bayo;
 using R2API;
@@ -10,7 +8,6 @@ using RoR2.ContentManagement;
 using RoR2.Projectile;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
-using UnityEngine.Android;
 
 namespace BayoMod.Characters.Bayo
 {
@@ -21,6 +18,9 @@ namespace BayoMod.Characters.Bayo
         private static Material fireMat;
         private static Material fireMatrixMat;
         private static Material starbusrtMat;
+        private static Material elecMat;
+        private static Material elecMatrixMat;
+        private static Material elecFrensel;
 
         public static GameObject p1f;
         public static GameObject p1af;
@@ -43,6 +43,28 @@ namespace BayoMod.Characters.Bayo
         public static GameObject fallkf;
         public static GameObject fallef;
 
+
+        public static GameObject p1e;
+        public static GameObject p1ae;
+        public static GameObject p2e;
+        public static GameObject p2ae;
+        public static GameObject p3e;
+        public static GameObject p3ae;
+        public static GameObject p4e;
+        public static GameObject p4ae;
+        public static GameObject pflure;
+        public static GameObject elecFist;
+        public static GameObject elecFistSpawn;
+
+        public static GameObject spine;
+        public static GameObject abke;
+        public static GameObject heelse;
+        public static GameObject heelke;
+        public static GameObject backke;
+        public static GameObject backse;
+        public static GameObject fallke;
+        public static GameObject fallee;
+
         public static void Init(AssetBundle assetBundle)
         {
 
@@ -52,10 +74,16 @@ namespace BayoMod.Characters.Bayo
 
             MakeFireSwings();
 
+            MakeElecSwings();
+
             MakeFireFist();
+
+            MakeElecFist();
 
             Content.AddProjectilePrefab(fireFist);
             PrefabAPI.RegisterNetworkPrefab(fireFist);
+            Content.AddProjectilePrefab(elecFist);
+            PrefabAPI.RegisterNetworkPrefab(elecFist);
 
         }
 
@@ -71,11 +99,31 @@ namespace BayoMod.Characters.Bayo
             fireMat.mainTextureOffset = new Vector2(0, 0.1f);
             fireMat.mainTextureScale = new Vector2(1, 0.8f);
 
+            elecMat = new Material(AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matLightningArm_mat)).WaitForCompletion());
+            elecMat.name = "matBayoElec";
+            elecMat.mainTexture = _assetBundle.LoadAsset<Texture>("texBasicMask");
+            elecMat.SetTexture("_Cloud1Tex", _assetBundle.LoadAsset<Texture>("texLightning3Alt"));
+            elecMat.SetTexture("_Cloud2Tex", _assetBundle.LoadAsset<Texture>("testmask"));
+            scrollVec = new Vector4(0, -40, 14, 8);
+            elecMat.SetVector("_CutoffScroll", scrollVec);
+
+            elecMat.mainTextureOffset = new Vector2(0, 0.1f);
+            elecMat.mainTextureScale = new Vector2(1, 0.8f);
+            elecMat.SetTextureScale("_Cloud1Tex", new Vector2(0.9f, 1.5f));
+
             fireMatrixMat = new Material(AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Mage.matMageMatrixTriFire_mat)).WaitForCompletion());
             fireMatrixMat.name = "matBayoFireMatrix";
             fireMatrixMat.mainTexture = _assetBundle.LoadAsset<Texture>("texmyawesomegradient");
             fireMatrixMat.SetTexture("_RemapTex", _assetBundle.LoadAsset<Texture>("texRampBayoFire"));
             fireMatrixMat.mainTextureScale = new Vector2(0, 0.6f);
+
+            elecMatrixMat = new Material(AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Mage.matMageMatrixTriLightning_mat)).WaitForCompletion());
+            elecMatrixMat.name = "matBayoElecMatrix";
+            elecMatrixMat.mainTexture = _assetBundle.LoadAsset<Texture>("texmyawesomegradient");
+            elecMatrixMat.mainTextureScale = new Vector2(1, 0.8f);
+
+            elecFrensel = new Material(AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC2_Seeker.matSpiritPunchFistFresnel_mat)).WaitForCompletion());
+            elecFrensel.SetColor("_TintColor", new Color(0.4390743f, 1.163732f, 1.39772f));
 
             starbusrtMat = new Material(AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.mageMageFireStarburst_mat)).WaitForCompletion());
             starbusrtMat.name = "matBayoStarburst";
@@ -171,16 +219,14 @@ namespace BayoMod.Characters.Bayo
             abkf = _assetBundle.LoadAsset<GameObject>("abkf");
             abkf.transform.Find("swing1").gameObject.GetComponent<ParticleSystemRenderer>().material = fireMat;
             abkf.transform.Find("wind").gameObject.GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matOmniExplosion1_mat)).WaitForCompletion();
-            ParticleSystemRenderer fireWave = abkf.transform.Find("wave").gameObject.GetComponent<ParticleSystemRenderer>();
-            fireWave.material = starbusrtMat;
-            GameObject temp = AssetAsyncReferenceManager<GameObject>.LoadAsset(new AssetReferenceT<GameObject>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC1_VoidJailer.voidjailer_cone_vfx_fbx)).WaitForCompletion();
-            fireWave.mesh = temp.transform.Find("VoidJailerCone").gameObject.GetComponent<MeshFilter>().mesh;
+            abkf.transform.Find("flame").gameObject.GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matOmniExplosion1_mat)).WaitForCompletion();
+            abkf.transform.Find("flash").gameObject.GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matTracerBright_mat)).WaitForCompletion();
 
             heelsf = _assetBundle.LoadAsset<GameObject>("heelsf");
-            fireWave = heelsf.transform.Find("impact2").gameObject.GetComponent<ParticleSystemRenderer>();
-            fireWave.material = starbusrtMat;
-            temp = AssetAsyncReferenceManager<GameObject>.LoadAsset(new AssetReferenceT<GameObject>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC1_VoidJailer.voidjailer_cone_vfx_fbx)).WaitForCompletion();
-            fireWave.mesh = temp.transform.Find("VoidJailerCone").gameObject.GetComponent<MeshFilter>().mesh;
+            heelsf.transform.Find("fires").gameObject.GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matOmniExplosion1_mat)).WaitForCompletion();
+            heelsf.transform.Find("fire").gameObject.GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matOmniExplosion1_mat)).WaitForCompletion();
+            heelsf.transform.Find("flash").gameObject.GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matTracerBright_mat)).WaitForCompletion();
+            heelsf.transform.Find("line").gameObject.GetComponent<TrailRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Wisp.matWispEmber_mat)).WaitForCompletion();
 
             fallef = _assetBundle.LoadEffect("fallendf", true);
             fallef.transform.Find("swing1").gameObject.GetComponent<ParticleSystemRenderer>().material = fireMat;
@@ -193,10 +239,13 @@ namespace BayoMod.Characters.Bayo
             mo.slideDur = 0.2f;
 
             heelkf = _assetBundle.LoadEffect("heelkickf", true);
+            heelkf.transform.Find("fire").gameObject.GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matOmniExplosion1_mat)).WaitForCompletion();
+            heelkf.transform.Find("firef").gameObject.GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matOmniExplosion1_mat)).WaitForCompletion();
+            heelkf.transform.Find("flash").gameObject.GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matTracerBright_mat)).WaitForCompletion();
             fallkf = _assetBundle.LoadAsset<GameObject>("fallkickf");
-            backkf = _assetBundle.LoadAsset<GameObject>("backkick");
-            backsf = _assetBundle.LoadAsset<GameObject>("backspin");
-            SkinVFX.AddSkinVFX(BayoSurvivor.artSkin, BayoAssets.heelk, heelkf);
+            backkf = _assetBundle.LoadAsset<GameObject>("backkickf");
+            backsf = _assetBundle.LoadAsset<GameObject>("backspinf");
+            //SkinVFX.AddSkinVFX(BayoSurvivor.artSkin, BayoAssets.heelk, heelkf);
             SkinVFX.AddSkinVFX(BayoSurvivor.artSkin, BayoAssets.falle, fallef);
 
             for (int i = 1; i < 3; ++i)
@@ -237,6 +286,153 @@ namespace BayoMod.Characters.Bayo
 
         }
 
+        private static void MakeElecSwings()
+        {
+            p1e = _assetBundle.LoadAsset<GameObject>("m1p1e");
+            p1e.transform.Find("swing1").gameObject.GetComponent<ParticleSystemRenderer>().material = elecMat;
+
+            p2e = _assetBundle.LoadAsset<GameObject>("m1p2e");
+            p2e.transform.Find("swing1").gameObject.GetComponent<ParticleSystemRenderer>().material = elecMat;
+            MoveOffset mo = p2e.transform.Find("swing1").gameObject.AddComponent<MoveOffset>();
+            mo.startOffset = 0.3f;
+            mo.idealOffset = -0.65f;
+
+            p3e = _assetBundle.LoadAsset<GameObject>("m1p3e");
+            p3e.transform.Find("swing1").gameObject.GetComponent<ParticleSystemRenderer>().material = elecMat;
+            mo = p3e.transform.Find("swing1").gameObject.AddComponent<MoveOffset>();
+            mo.startOffset = 0.3f;
+            mo.idealOffset = -0.65f;
+            mo.slideDur = 0.15f;
+
+            p4e = _assetBundle.LoadAsset<GameObject>("m1p4e");
+            p4e.transform.Find("swing1").gameObject.GetComponent<ParticleSystemRenderer>().material = elecMat;
+            mo = p4e.transform.Find("swing1").gameObject.AddComponent<MoveOffset>();
+            mo.startOffset = 0.3f;
+            mo.idealOffset = -0.65f;
+            mo.slideDur = 0.15f;
+
+            p1e.gameObject.AddComponent<VFXrm>();
+            p2e.gameObject.AddComponent<VFXrm>();
+            p3e.gameObject.AddComponent<VFXrm>();
+            p4e.gameObject.AddComponent<VFXrm>();
+
+            p1ae = _assetBundle.LoadEffect("m1p1ae", true);
+            p1ae.transform.Find("swing1").gameObject.GetComponent<ParticleSystemRenderer>().material = elecMat;
+
+            p2ae = _assetBundle.LoadEffect("m1p2ae", true);
+            p2ae.transform.Find("swing1").gameObject.GetComponent<ParticleSystemRenderer>().material = elecMat;
+            p2ae.transform.Find("swing1").gameObject.AddComponent<MoveOffset>();
+
+            p3ae = _assetBundle.LoadEffect("m1p3ae", true);
+            p3ae.transform.Find("swing1").gameObject.GetComponent<ParticleSystemRenderer>().material = elecMat;
+            p3ae.transform.Find("swing1").gameObject.AddComponent<MoveOffset>();
+
+            p4ae = _assetBundle.LoadEffect("m1p4ae", true);
+            p4ae.transform.Find("swing1").gameObject.GetComponent<ParticleSystemRenderer>().material = elecMat;
+
+            pflure = _assetBundle.LoadAsset<GameObject>("m1flure");
+            for (int i = 1; i < 4; ++i)
+            {
+                GameObject swing = pflure.transform.Find("swing" + i.ToString()).gameObject;
+                swing.GetComponent<ParticleSystemRenderer>().material = elecMat;
+                mo = swing.AddComponent<MoveOffset>();
+                mo.slideDur = 0.15f;
+
+                RotateSkulls skulls = swing.AddComponent<RotateSkulls>();
+                if (i == 1)
+                {
+                    skulls.xMult = -0.02f;
+                    skulls.yMult = -0.02f;
+                    skulls.negXMult = -0.02f;
+                    skulls.negYMult = -0.035f;
+                }
+                if (i == 3)
+                {
+                    skulls.xMult = -0.04f;
+                    skulls.yMult = 0.01f;
+                    skulls.negXMult = -0.04f;
+                    skulls.negYMult = -0.0005f;
+                }
+
+                swing.transform.Find("skull").gameObject.GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Mage.matMageLightningCore_mat)).WaitForCompletion();
+                //swing.transform.Find("skull/impact").gameObject.GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matTracer_mat)).WaitForCompletion();
+                //swing.transform.Find("skull/impact").gameObject.GetComponent<ParticleSystemRenderer>().trailMaterial = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matLightningLongBlue_mat)).WaitForCompletion();
+                swing.transform.Find("skull/impact").gameObject.GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matJellyfishLightning_mat)).WaitForCompletion();
+            }
+
+            fallee = _assetBundle.LoadEffect("fallende", true);
+            fallee.transform.Find("swing1").gameObject.GetComponent<ParticleSystemRenderer>().material = elecMat;
+            mo = fallee.transform.Find("swing1").gameObject.AddComponent<MoveOffset>();
+            mo.startOffset = -3f;
+            mo.idealOffset = 0;
+            mo.atEnd = true;
+            mo.atStart = false;
+            mo.duration = 0.4f;
+            mo.slideDur = 0.2f;
+
+            spine = _assetBundle.LoadAsset<GameObject>("spine");
+            spine.transform.Find("swing1/sparks").gameObject.GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matTracer_mat)).WaitForCompletion();
+            spine.transform.Find("swing1/sparks").gameObject.GetComponent<ParticleSystemRenderer>().trailMaterial = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matLightningLongBlue_mat)).WaitForCompletion();
+            heelke = _assetBundle.LoadEffect("heelkicke", true);
+            fallke = _assetBundle.LoadAsset<GameObject>("fallkicke");
+            backke = _assetBundle.LoadAsset<GameObject>("backkicke");
+            backse = _assetBundle.LoadAsset<GameObject>("backspine");
+            backse.transform.Find("swing1/sparks").gameObject.GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matTracer_mat)).WaitForCompletion();
+            backse.transform.Find("swing1/sparks").gameObject.GetComponent<ParticleSystemRenderer>().trailMaterial = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matLightningLongBlue_mat)).WaitForCompletion();
+
+            heelse = _assetBundle.LoadAsset<GameObject>("heelse");
+            heelse.transform.Find("sparks").gameObject.GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matTracer_mat)).WaitForCompletion();
+            heelse.transform.Find("sparks").gameObject.GetComponent<ParticleSystemRenderer>().trailMaterial = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matLightningLongBlue_mat)).WaitForCompletion();
+            heelse.transform.Find("flash").GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matGenericFlash_mat)).WaitForCompletion();
+            heelse.transform.Find("lines").GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matTracerBright_mat)).WaitForCompletion();
+            heelse.transform.Find("matrix").GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Mage.matMageMatrixDirectionalLightning_mat)).WaitForCompletion();
+
+            for (int i = 1; i < 3; ++i)
+            {
+                spine.transform.Find("swing" + i.ToString()).gameObject.GetComponent<ParticleSystemRenderer>().material = elecMat;
+                mo = spine.transform.Find("swing" + i.ToString()).gameObject.AddComponent<MoveOffset>();
+                mo.startOffset = 0.3f;
+                mo.idealOffset = -0.8f;
+                mo.slideDur = 0.125f;
+            }
+
+            for (int i = 1; i < 3; ++i)
+            {
+                heelke.transform.Find("swing" + i.ToString()).gameObject.GetComponent<ParticleSystemRenderer>().material = elecMat;
+                mo = heelke.transform.Find("swing" + i.ToString()).gameObject.AddComponent<MoveOffset>();
+                mo.startOffset = 0.3f;
+                mo.idealOffset = -0.5f;
+                mo.slideDur = 0.2f;
+            }
+
+            for (int i = 1; i < 3; ++i)
+            {
+                backke.transform.Find("swing" + i.ToString()).gameObject.GetComponent<ParticleSystemRenderer>().material = elecMat;
+                mo = backke.transform.Find("swing" + i.ToString()).gameObject.AddComponent<MoveOffset>();
+                mo.startOffset = 0.3f;
+                mo.idealOffset = -1f;
+                mo.slideDur = 0.35f;
+            }
+
+            for (int i = 1; i < 3; ++i)
+            {
+                backse.transform.Find("swing" + i.ToString()).gameObject.GetComponent<ParticleSystemRenderer>().material = elecMat;
+                mo = backse.transform.Find("swing" + i.ToString()).gameObject.AddComponent<MoveOffset>();
+                mo.startOffset = 0.3f;
+                mo.idealOffset = -.8f;
+                mo.slideDur = 0.2f;
+            }
+
+            for (int i = 1; i < 3; ++i)
+            {
+                fallke.transform.Find("swing" + i.ToString()).gameObject.GetComponent<ParticleSystemRenderer>().material = elecMat;
+                mo = fallke.transform.Find("swing" + i.ToString()).gameObject.AddComponent<MoveOffset>();
+                mo.startOffset = 0.3f;
+                mo.idealOffset = -.8f;
+                mo.slideDur = 0.3f;
+            }
+        }
+
         private static void MakeFireFist()
         {
             fireFist = _assetBundle.LoadAsset<GameObject>("fistproj").InstantiateClone("bayoFireFistProj");
@@ -257,7 +453,7 @@ namespace BayoMod.Characters.Bayo
             };
             LoopSoundDef loop = ScriptableObject.CreateInstance<LoopSoundDef>();
             loop.startSoundName = "weave";
-            fireFist.gameObject.GetComponent<ProjectileController>().flightSoundLoop = loop;
+            //fireFist.gameObject.GetComponent<ProjectileController>().flightSoundLoop = loop;
             GameObject fireGhost = fireFist.GetComponent<ProjectileController>().ghostPrefab;
             fireGhost.transform.Find("animRoot/Fist").gameObject.GetComponent<ParticleSystemRenderer>().material = fireMatrixMat;
             fireGhost.transform.Find("animRoot/Fist/Tendrils/Right").gameObject.GetComponent<ParticleSystemRenderer>().material = fireMatrixMat;
@@ -291,6 +487,44 @@ namespace BayoMod.Characters.Bayo
             fireFistSpawn.transform.Find("Point Light").gameObject.GetComponent<Light>().color = new Color(1, 0.4158444f, 0.04339612f, 1);
 
             ContentAddition.AddEffect(fireFistSpawn);
-        } 
+        }
+
+        private static void MakeElecFist()
+        {
+            elecFist = _assetBundle.LoadAsset<GameObject>("fistproj").InstantiateClone("bayoElecFistProj");
+            elecFist.GetComponent<ProjectileController>().ghostPrefab = _assetBundle.CreateProjectileGhostPrefab("elecFist");
+            WickedWeave ww = elecFist.GetComponent<WickedWeave>();
+            ww.startTime = 0f;
+            ww.hitboxEnd = 0.8f;
+            ShakeEmitter shakeEmitter = elecFist.GetComponent<ShakeEmitter>();
+            shakeEmitter.amplitudeTimeDecay = true;
+            shakeEmitter.duration = 0.36f;
+            shakeEmitter.radius = 100f;
+            shakeEmitter.scaleShakeRadiusWithLocalScale = false;
+            shakeEmitter.wave = new Wave
+            {
+                amplitude = 2f,
+                frequency = 7f,
+                cycleOffset = 0f
+            };
+            LoopSoundDef loop = ScriptableObject.CreateInstance<LoopSoundDef>();
+            loop.startSoundName = "weave";
+            //elecFist.gameObject.GetComponent<ProjectileController>().flightSoundLoop = loop;
+            GameObject elecGhost = elecFist.GetComponent<ProjectileController>().ghostPrefab;
+            elecGhost.transform.Find("animRoot/Fist").gameObject.GetComponent<ParticleSystemRenderer>().material = elecMatrixMat;
+            elecGhost.transform.Find("animRoot/Fist/Fist, Frensel").gameObject.GetComponent<ParticleSystemRenderer>().material = elecFrensel;
+            elecGhost.transform.Find("animRoot/Fist/Sparks").gameObject.GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matTracer_mat)).WaitForCompletion();
+            elecGhost.transform.Find("animRoot/Fist/Sparks").gameObject.GetComponent<ParticleSystemRenderer>().trailMaterial = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matLightningLongBlue_mat)).WaitForCompletion();
+
+            elecFistSpawn = _assetBundle.LoadAsset<GameObject>("elecPortal");
+            elecFistSpawn.transform.Find("Glow").gameObject.GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matArcaneCircleProvi_mat)).WaitForCompletion();
+            elecFistSpawn.transform.Find("AreaRing").GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matOmniRing1Generic_mat)).WaitForCompletion();
+            elecFistSpawn.transform.Find("Flash").GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matGenericFlash_mat)).WaitForCompletion();
+            elecFistSpawn.transform.Find("Matrix").GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Mage.matMageMatrixDirectionalLightning_mat)).WaitForCompletion();
+            elecFistSpawn.transform.Find("FlashDirection").GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matTracerBright_mat)).WaitForCompletion();
+            elecFistSpawn.transform.Find("Distortion").GetComponent<ParticleSystemRenderer>().material = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matDistortionFaded_mat)).WaitForCompletion();
+
+            ContentAddition.AddEffect(elecFistSpawn);
+        }
     }
 }

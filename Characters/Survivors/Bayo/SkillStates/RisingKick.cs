@@ -43,11 +43,13 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates
             voice = true;
             voiceString = "rise";
             swingSoundString = "risekick";
-            
+            fireEffect = BayoArtVFX.backkf;
+            elecEffect = BayoArtVFX.backke;
+
             forwardDir = Vector3.up;
             rollSpeed = 0f;
             characterDirection.forward = GetAimRay().direction;
-            ReplacePrefab2(BayoAssets.backk, BayoAssets.backk2, BayoArtVFX.backkf);
+            ReplacePrefabs(BayoAssets.backk, BayoAssets.backk2);
             rootMotionAccumulator = GetModelRootMotionAccumulator();
             m2Refund = true;
 

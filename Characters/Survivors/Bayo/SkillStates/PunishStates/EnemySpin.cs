@@ -12,18 +12,23 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.PunishStates
     public class EnemySpin : EnemyFreeze
     {
         private BayoSpinController spinner;
-        private CharacterBody bayoBody;
+        public CharacterBody bayoBody;
         private bool detonateNextFrame = false;
         private Quaternion effectRotation;
 
-        protected float blastDamage = 6f;
-        protected float blastRadius = 3f;
+        protected float blastDamage = 15f;
+        protected float blastRadius = 10f;
         private float minSpinDur = 0.2f;
-        private GameObject impactVFX = GroundSlam.slamEffectPrefab;
+        //private GameObject impactVFX = GroundSlam.slamEffectPrefab;
+
+        private GameObject impactVFX = BayoAssets.bigExplode;
         public override void OnEnter()
         {
             freeze = false;
             spinner = this.gameObject.GetComponent<BayoSpinController>();
+            if (spinner){
+                //Chat.AddMessage("Got the spinner...");
+            }
 
             if (base.isAuthority)
             {
@@ -42,19 +47,12 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.PunishStates
                 spinner = this.gameObject.GetComponent<BayoSpinController>();
             }
 
-            if (!bayoBody)
-            {
-                this.bayoBody = spinner.bayoBody;
-            }
-
             if(detonateNextFrame || (base.characterMotor.Motor.GroundingStatus.IsStableOnGround && !base.characterMotor.Motor.LastGroundingStatus.IsStableOnGround && stopwatch >= minSpinDur))
             {
                 DetonateAuthority();
                 EffectManager.SimpleEffect(impactVFX, base.transform.position, effectRotation, transmit: true);
-                if (spinner.spin2)
-                {
-                    Util.PlaySound("Play_lemurianBruiser_m1_explode", base.gameObject);
-                }
+                Util.PlaySound("bayoboom", this.gameObject);
+                if (spinner) GameObject.Destroy(spinner);
                 outer.SetNextStateToMain();
                 return;
             }
@@ -63,12 +61,14 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.PunishStates
         {
             detonateNextFrame = true;
             effectRotation = Quaternion.LookRotation(movementHitInfo.hitNormal);
+            /*
             if (spinner.spin2)
             {
                 impactVFX = BayoAssets.bigExplode;
-                blastDamage = 10f;
-                blastRadius = 5f;
+                blastDamage = 15f;
+                blastRadius = 10f;
             }
+            */
         }
         public override void OnExit()
         {

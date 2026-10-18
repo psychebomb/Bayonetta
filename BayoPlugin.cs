@@ -1,5 +1,7 @@
-﻿using BepInEx;
+﻿using BayoMod.Modules.Components;
 using BayoMod.Survivors.Bayo;
+using BepInEx;
+using R2API.Networking;
 using R2API.Utils;
 using RoR2;
 using System.Collections.Generic;
@@ -19,7 +21,7 @@ namespace BayoMod
     {
         public const string MODUID = "com.psyche.BayoMod";
         public const string MODNAME = "Bayonetta Survivor";
-        public const string MODVERSION = "0.5.5";
+        public const string MODVERSION = "0.5.6";
         public const string DEVELOPER_PREFIX = "PSYCHE";
 
         public static BayoPlugin instance;
@@ -39,6 +41,8 @@ namespace BayoMod
 
             // make a content pack and add it. this has to be last
             new Modules.ContentPacks().Initialize();
+
+            NetworkingAPI.RegisterMessageType<SetFreezeOnBodyRequest>();
         }
     }
 }

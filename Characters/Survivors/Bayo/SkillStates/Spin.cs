@@ -28,7 +28,8 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates
             hbn = "Envelop2";
             effect = BayoAssets.spin;
             effect2 = BayoAssets.spin2;
-            effect3 = BayoArtVFX.spinf;
+            fireeff = BayoArtVFX.spinf;
+            eleceff = BayoArtVFX.spine;
             m2Refund = true;
             base.OnEnter();
         }

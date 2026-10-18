@@ -12,15 +12,20 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 40e3aa7929e695449908b78ffe7a676d, type: 2}
+    - target: {fileID: 7001231881232844140, guid: 89c0e2239648bf243b36186a0152a304,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 7001231881232844141, guid: 89c0e2239648bf243b36186a0152a304,
         type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key1.b
-      value: 0.85490197
+      value: 0.6156863
       objectReference: {fileID: 0}
     - target: {fileID: 7001231881232844141, guid: 89c0e2239648bf243b36186a0152a304,
         type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key1.g
-      value: 0.011764706
+      value: 0.007843138
       objectReference: {fileID: 0}
     - target: {fileID: 7001231881232844141, guid: 89c0e2239648bf243b36186a0152a304,
         type: 3}
@@ -30,7 +35,7 @@ PrefabInstance:
     - target: {fileID: 7001231881302165396, guid: 89c0e2239648bf243b36186a0152a304,
         type: 3}
       propertyPath: m_Name
-      value: m1p32
+      value: m1p3e
       objectReference: {fileID: 0}
     - target: {fileID: 7001231881302165399, guid: 89c0e2239648bf243b36186a0152a304,
         type: 3}

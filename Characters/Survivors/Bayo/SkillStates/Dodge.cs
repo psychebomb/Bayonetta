@@ -49,6 +49,7 @@ namespace BayoMod.Survivors.Bayo.SkillStates
         private float dodgeTime;
         private float armorTime;
         private bool buffDone = false;
+        public bool useAlt = false;
 
         public override void OnEnter()
         {
@@ -227,7 +228,7 @@ namespace BayoMod.Survivors.Bayo.SkillStates
                 DetermineCancel();
                 if (inputBank.skill1.down)
                 {
-                    if ((currentSwing > 0 && currentSwing < 3 && inputBank.skill2.down) || inAltPath == true)
+                    if (useAlt && (currentSwing > 0 && currentSwing < 3 && inputBank.skill2.down) || inAltPath == true)
                     {
                         SetAltStep();
                         return;

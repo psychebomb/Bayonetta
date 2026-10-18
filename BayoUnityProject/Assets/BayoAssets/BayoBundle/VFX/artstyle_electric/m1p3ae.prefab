@@ -65,17 +65,17 @@ PrefabInstance:
     - target: {fileID: 358122467397746313, guid: 78fdc3950b9962f40b1fb88bd2547adf,
         type: 3}
       propertyPath: m_Name
-      value: m1p3a2
+      value: m1p3ae
       objectReference: {fileID: 0}
     - target: {fileID: 358122468526626017, guid: 78fdc3950b9962f40b1fb88bd2547adf,
         type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key1.b
-      value: 0.85490197
+      value: 0.6156863
       objectReference: {fileID: 0}
     - target: {fileID: 358122468526626017, guid: 78fdc3950b9962f40b1fb88bd2547adf,
         type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key1.g
-      value: 0.011764706
+      value: 0.007843138
       objectReference: {fileID: 0}
     - target: {fileID: 358122468526626017, guid: 78fdc3950b9962f40b1fb88bd2547adf,
         type: 3}

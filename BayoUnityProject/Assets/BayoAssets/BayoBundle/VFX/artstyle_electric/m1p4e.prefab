@@ -10,7 +10,7 @@ PrefabInstance:
     - target: {fileID: 4324727073406068930, guid: 7c43dce9688a89b4da287ec7c61e2d04,
         type: 3}
       propertyPath: m_Name
-      value: m1p42
+      value: m1p4e
       objectReference: {fileID: 0}
     - target: {fileID: 4324727073406068931, guid: 7c43dce9688a89b4da287ec7c61e2d04,
         type: 3}
@@ -67,6 +67,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4324727074685944488, guid: 7c43dce9688a89b4da287ec7c61e2d04,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.625
+      objectReference: {fileID: 0}
     - target: {fileID: 4324727074685944489, guid: 7c43dce9688a89b4da287ec7c61e2d04,
         type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -75,12 +80,12 @@ PrefabInstance:
     - target: {fileID: 4324727074685944490, guid: 7c43dce9688a89b4da287ec7c61e2d04,
         type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key1.b
-      value: 0.85490197
+      value: 0.6156863
       objectReference: {fileID: 0}
     - target: {fileID: 4324727074685944490, guid: 7c43dce9688a89b4da287ec7c61e2d04,
         type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key1.g
-      value: 0.011764706
+      value: 0.007843138
       objectReference: {fileID: 0}
     - target: {fileID: 4324727074685944490, guid: 7c43dce9688a89b4da287ec7c61e2d04,
         type: 3}

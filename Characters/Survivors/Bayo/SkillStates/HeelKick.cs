@@ -3,6 +3,7 @@ using UnityEngine;
 using EntityStates.Merc;
 using UnityEngine.Assertions.Must;
 using BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates;
+using BayoMod.Characters.Bayo;
 
 namespace BayoMod.Survivors.Bayo.SkillStates
 {
@@ -37,6 +38,9 @@ namespace BayoMod.Survivors.Bayo.SkillStates
             launch = true;
             swingSoundString = swing;
             swingEffectPrefab = sEffect;
+            handEffect = false;
+            fireEffect = BayoArtVFX.heelkf;
+            elecEffect = BayoArtVFX.heelke;
 
             rootMotionAccumulator = GetModelRootMotionAccumulator();
             PlayAnimation("Body", "HeelKick", "Slash.playbackRate", duration);

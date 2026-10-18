@@ -6,6 +6,8 @@ using System;
 using UnityEngine.UIElements;
 using BayoMod.Survivors.Bayo;
 
+//a huge thanks to lee hyperreal my mod would not be where it is without lee's developers
+
 namespace BayoMod.Characters.Survivors.Bayo.Components.Demon
 {
     public class BayoCameraController : MonoBehaviour

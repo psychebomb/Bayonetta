@@ -15,7 +15,9 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
                 animEnd = "P2E";
                 earlyExitPercentTime = 0.26f;
                 endDuration = 0.48f;
-                ReplacePrefab2(BayoAssets.p2s, BayoAssets.p2s2, BayoArtVFX.p2f);
+                ReplacePrefabs(BayoAssets.p2s, BayoAssets.p2s2);
+                fireEffect = BayoArtVFX.p2f;
+                elecEffect = BayoArtVFX.p2e;
                 playSwing = 0.2f;
             }
             else
@@ -25,6 +27,8 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
                 earlyExitPercentTime = 0.24f;
                 endDuration = 0.44f;
                 swingEffectPrefab = BayoAssets.p2as;
+                fireEffect = BayoArtVFX.p2af;
+                elecEffect = BayoArtVFX.p2ae;
                 playSwing = 0.22f;
             }
             holdTime = 0.5f - earlyExitPercentTime;

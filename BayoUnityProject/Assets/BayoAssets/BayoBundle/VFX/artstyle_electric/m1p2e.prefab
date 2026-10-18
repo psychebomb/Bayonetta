@@ -12,20 +12,40 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 40e3aa7929e695449908b78ffe7a676d, type: 2}
+    - target: {fileID: 425236936658981313, guid: e7e90dcc51f59b24f8b7dc6495b6c40c,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.925
+      objectReference: {fileID: 0}
+    - target: {fileID: 425236936658981315, guid: e7e90dcc51f59b24f8b7dc6495b6c40c,
+        type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.ctime2
+      value: 53430
+      objectReference: {fileID: 0}
     - target: {fileID: 425236936658981315, guid: e7e90dcc51f59b24f8b7dc6495b6c40c,
         type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key1.b
-      value: 0.85490197
+      value: 0.6156863
       objectReference: {fileID: 0}
     - target: {fileID: 425236936658981315, guid: e7e90dcc51f59b24f8b7dc6495b6c40c,
         type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key1.g
-      value: 0.011764706
+      value: 0.007843138
       objectReference: {fileID: 0}
     - target: {fileID: 425236936658981315, guid: e7e90dcc51f59b24f8b7dc6495b6c40c,
         type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key1.r
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 425236936658981315, guid: e7e90dcc51f59b24f8b7dc6495b6c40c,
+        type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key2.b
+      value: 0.85490197
+      objectReference: {fileID: 0}
+    - target: {fileID: 425236936658981315, guid: e7e90dcc51f59b24f8b7dc6495b6c40c,
+        type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key2.g
+      value: 0.011764705
       objectReference: {fileID: 0}
     - target: {fileID: 425236937669262250, guid: e7e90dcc51f59b24f8b7dc6495b6c40c,
         type: 3}
@@ -85,7 +105,7 @@ PrefabInstance:
     - target: {fileID: 425236937669262251, guid: e7e90dcc51f59b24f8b7dc6495b6c40c,
         type: 3}
       propertyPath: m_Name
-      value: m1p22
+      value: m1p2e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e7e90dcc51f59b24f8b7dc6495b6c40c, type: 3}

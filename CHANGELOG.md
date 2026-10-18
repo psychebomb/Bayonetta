@@ -1,4 +1,8 @@
 ## Changelog
+- 0.5.6
+    - Fixed issue that would cause the GAME TO CRASH shortly after using a wicked weave
+    - Non-flying enemies now explode when thrown onto a surface by bayo's grab punish attack
+    - I promise I'm still working on this mod there's a huge update coming soon thats super close to completion in fact I'm working on it right now as we speak I swear
 - 0.5.5
     - Miss me baby?
     - Added new character select animations

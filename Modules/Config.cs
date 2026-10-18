@@ -13,6 +13,8 @@ namespace BayoMod.Modules
         public static ConfigEntry<KeyCode> emote3Keybind;
         public static ConfigEntry<KeyCode> emote4Keybind;
         public static ConfigEntry<KeyCode> emote5Keybind;
+        public static ConfigEntry<KeyCode> emote6Keybind;
+        public static ConfigEntry<KeyCode> emote7Keybind;
         public static ConfigEntry<bool> musicClient;
         public static ConfigEntry<bool> eZoom;
         public static ConfigEntry<bool> musicOn;
@@ -65,8 +67,10 @@ namespace BayoMod.Modules
             emote3Keybind = BayoPlugin.instance.Config.Bind<KeyCode>(new ConfigDefinition("Keybinds", "Lets Dance Boys (cam)"), KeyCode.Alpha3, new ConfigDescription("Entire LDB dance from end of bayo 1 with camera animations"));
             emote4Keybind = BayoPlugin.instance.Config.Bind<KeyCode>(new ConfigDefinition("Keybinds", "Lets Dance Boys (no cam)"), KeyCode.Alpha4, new ConfigDescription("Entire LDB dance from end of bayo 1 without camera animations"));
             emote5Keybind = BayoPlugin.instance.Config.Bind<KeyCode>(new ConfigDefinition("Keybinds", "Strut Emote"), KeyCode.Alpha5, new ConfigDescription("This one makes bayo walk slow"));
+            emote6Keybind = BayoPlugin.instance.Config.Bind<KeyCode>(new ConfigDefinition("Keybinds", "Change Hand VFX"), KeyCode.Alpha6, new ConfigDescription("Changes bayo's current vfx for her hands when using the artstyle skin."));
+            emote7Keybind = BayoPlugin.instance.Config.Bind<KeyCode>(new ConfigDefinition("Keybinds", "Change Feet VFX"), KeyCode.Alpha7, new ConfigDescription("Changes bayo's current vfx for her feet when using the artstyle skin."));
             musicOn = BayoPlugin.instance.Config.Bind<bool>("01 - Misc Settings", "Strut music", true, "Toggle's whether Bayonetta's strut emote plays music.");
-            strutMus = BayoPlugin.instance.Config.Bind<StrutMusic>("01 - Misc Settings", "Strut music choice", StrutMusic.Walking, "Chooses which music plays during the strut emote (none are dmca save lol)");
+            strutMus = BayoPlugin.instance.Config.Bind<StrutMusic>("01 - Misc Settings", "Strut music choice", StrutMusic.Walking, "Chooses which music plays during the strut emote (none are dmca safe lol)");
             musicOn2 = BayoPlugin.instance.Config.Bind<bool>("01 - Misc Settings", "Lets Dance Boys music", true, "Toggle's whether Bayonetta's LDB emote plays music.");
             longTaunt = BayoPlugin.instance.Config.Bind<LongTaunt>("01 - Misc Settings", "Emote 1 voice options", LongTaunt.Based_On_Skin_Choice, "Chooses which voiceline will play when performing Emote 1.");
             boneOptimization = BayoPlugin.instance.Config.Bind<OptBones>("01 - Misc Settings", "Dynamic bone optimization settings", OptBones.Unchanged, "These settings disable certain components that affect bayo's dynamic bones. Change these if you are running into any performance issues");

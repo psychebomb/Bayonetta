@@ -16,6 +16,8 @@ namespace BayoMod.Modules.Components
         NetworkInstanceId netID;
         float duration;
         bool spin = false;
+        CharacterBody bayoBody;
+        GameObject bayoObj;
 
         public SetFreezeOnBodyRequest()
         {
@@ -26,25 +28,31 @@ namespace BayoMod.Modules.Components
         {
             this.netID = netID;
             this.duration = duration;
+            this.bayoObj = null;
         }
 
-        public SetFreezeOnBodyRequest(NetworkInstanceId netID, float duration, bool spinning)
+        public SetFreezeOnBodyRequest(NetworkInstanceId netID, float duration, bool spinning, GameObject bayoObj)
         {
             this.netID = netID;
             this.duration = duration;
             this.spin = spinning;
+            this.bayoObj = bayoObj;
         }
 
         public void Deserialize(NetworkReader reader)
         {
             netID = reader.ReadNetworkId();
             duration = reader.ReadSingle();
+            spin = reader.ReadBoolean();
+            bayoObj = reader.ReadGameObject();
         }
 
         public void Serialize(NetworkWriter writer)
         {
             writer.Write(netID);
             writer.Write(duration);
+            writer.Write(spin);
+            writer.Write(bayoObj);
         }
 
         public void OnReceived()
@@ -107,7 +115,17 @@ namespace BayoMod.Modules.Components
                     {
                         if (spin)
                         {
-                            stateMachine.SetNextState(new EnemySpin { duration = this.duration});
+                            bayoBody = bayoObj.GetComponent<CharacterBody>();
+                            if (!bayoBody)
+                            {
+                                Debug.Log("Failed to get bayobody");
+                                return;
+                            }
+                            stateMachine.SetNextState(new EnemySpin
+                            {
+                                duration = this.duration,
+                                bayoBody = this.bayoBody
+                            });
                         }
                         else if( healthComponent.body.name.Contains("BayoBody"))  //Beautiful queen snap snap haha
                         {

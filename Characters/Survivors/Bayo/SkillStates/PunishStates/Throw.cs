@@ -57,21 +57,21 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.PunishStates
                 }
                 num *= 100f;
                 Vector3 forceVec = forwardDir * num;
-                if(enemyBody.healthComponent && NetworkServer.active) enemyBody.healthComponent.TakeDamageForce(forceVec, alwaysApply: true, disableAirControlUntilCollision: true);
                 if (NetworkServer.active)
                 {
                     if (enemyBody && enemyBody.HasBuff(BayoBuffs.punishable)) enemyBody.RemoveBuff(BayoBuffs.punishable);
+                    if (enemyBody.healthComponent) enemyBody.healthComponent.TakeDamageForce(forceVec, alwaysApply: true, disableAirControlUntilCollision: true);
                 }
 
-                if (enemyBody.master) new SetFreezeOnBodyRequest(enemyBody.masterObjectId, 10f, true).Send(NetworkDestination.Clients);
+                if (enemyBody.master) new SetFreezeOnBodyRequest(enemyBody.masterObjectId, 10f, true, this.characterBody.gameObject).Send(NetworkDestination.Clients);
                 enemyBody.characterDirection.forward = forwardDir;
 
                 BayoSpinController spinner = enemyBody.gameObject.AddComponent<BayoSpinController>();
                 if (spinner)
                 {
-                    spinner.bayoBody = characterBody;
                     spinner.spin2 = true;
                 }
+
             }
 
             base.OnEnter();

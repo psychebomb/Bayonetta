@@ -7,15 +7,20 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5468363570166962242, guid: 72ef11e619a97904ea80e572c52e4d72,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5468363570166962243, guid: 72ef11e619a97904ea80e572c52e4d72,
         type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key1.b
-      value: 0.85490197
+      value: 0.6150943
       objectReference: {fileID: 0}
     - target: {fileID: 5468363570166962243, guid: 72ef11e619a97904ea80e572c52e4d72,
         type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key1.g
-      value: 0.011764706
+      value: 0.008464633
       objectReference: {fileID: 0}
     - target: {fileID: 5468363570166962243, guid: 72ef11e619a97904ea80e572c52e4d72,
         type: 3}
@@ -85,7 +90,7 @@ PrefabInstance:
     - target: {fileID: 5468363570231958202, guid: 72ef11e619a97904ea80e572c52e4d72,
         type: 3}
       propertyPath: m_Name
-      value: m1p12
+      value: m1p1e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 72ef11e619a97904ea80e572c52e4d72, type: 3}

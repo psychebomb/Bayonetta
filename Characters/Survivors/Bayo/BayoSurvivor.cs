@@ -64,10 +64,6 @@ namespace BayoMod.Survivors.Bayo
                 },
                 new CustomRendererInfo
                 {
-                    childName = "2ndBody",
-                },
-                new CustomRendererInfo
-                {
                     childName = "GFeet",
                    
                 },
@@ -551,7 +547,6 @@ namespace BayoMod.Survivors.Bayo
             //uncomment this when you have another skin
             defaultSkin.skinDefParams.meshReplacements = Modules.Skins.getMeshReplacements(assetBundle, defaultRendererinfos,
                 "Body",
-                null,
                 "GunsFeet",
                 "GunsHands",
                 "LHandGun",
@@ -562,8 +557,8 @@ namespace BayoMod.Survivors.Bayo
                 "Hairrr");
 
             defaultSkin.skinDefParams.rendererInfos[0].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("body1_nody") : assetBundle.LoadMaterial("body1");
+            defaultSkin.skinDefParams.rendererInfos[1].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("guns_nody") : assetBundle.LoadMaterial("guns");
             defaultSkin.skinDefParams.rendererInfos[2].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("guns_nody") : assetBundle.LoadMaterial("guns");
-            defaultSkin.skinDefParams.rendererInfos[3].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("guns_nody") : assetBundle.LoadMaterial("guns");
 
             defaultSkin.skinDefParams.gameObjectActivations = new SkinDefParams.GameObjectActivation[]
 {
@@ -572,12 +567,6 @@ namespace BayoMod.Survivors.Bayo
                     gameObject = childLocator.FindChildGameObject("Chest"),
                     shouldActivate = false
                     
-                },
-                new SkinDefParams.GameObjectActivation
-                {
-                    gameObject = childLocator.FindChildGameObject("2ndBody"),
-                    shouldActivate = false
-
                 },
                 new SkinDefParams.GameObjectActivation
                 {
@@ -603,7 +592,6 @@ namespace BayoMod.Survivors.Bayo
             //if you don't want to replace the mesh (for example, you only want to replace the material), pass in null so the order is preserved
             masterySkin.skinDefParams.meshReplacements = Modules.Skins.getMeshReplacements(assetBundle, defaultRendererinfos,
                 "Body2",
-                null,
                 "LiB_Feet",
                 "LiB_Hands",
                 "LHGun2",
@@ -616,14 +604,13 @@ namespace BayoMod.Survivors.Bayo
             //masterySkin has a new set of RendererInfos (based on default rendererinfos)
             //you can simply access the RendererInfos' materials and set them to the new materials for your skin.
             masterySkin.skinDefParams.rendererInfos[0].defaultMaterial = assetBundle.LoadMaterial("famedbody");
-            masterySkin.skinDefParams.rendererInfos[1].defaultMaterial = assetBundle.LoadMaterial("famedbody");
-            masterySkin.skinDefParams.rendererInfos[2].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("lib_nody"): assetBundle.LoadMaterial("lib");
-            masterySkin.skinDefParams.rendererInfos[3].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("lib_nody") : assetBundle.LoadMaterial("lib");
+            masterySkin.skinDefParams.rendererInfos[1].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("lib_nody"): assetBundle.LoadMaterial("lib");
+            masterySkin.skinDefParams.rendererInfos[2].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("lib_nody") : assetBundle.LoadMaterial("lib");
+            masterySkin.skinDefParams.rendererInfos[3].defaultMaterial = assetBundle.LoadMaterial("famedbody");
             masterySkin.skinDefParams.rendererInfos[4].defaultMaterial = assetBundle.LoadMaterial("famedbody");
             masterySkin.skinDefParams.rendererInfos[5].defaultMaterial = assetBundle.LoadMaterial("famedbody");
             masterySkin.skinDefParams.rendererInfos[6].defaultMaterial = assetBundle.LoadMaterial("famedbody");
-            masterySkin.skinDefParams.rendererInfos[7].defaultMaterial = assetBundle.LoadMaterial("famedbody");
-            masterySkin.skinDefParams.rendererInfos[8].defaultMaterial = assetBundle.LoadMaterial("hairrr");
+            masterySkin.skinDefParams.rendererInfos[7].defaultMaterial = assetBundle.LoadMaterial("hairrr");
 
             //here's a barebones example of using gameobjectactivations that could probably be streamlined or rewritten entirely, truthfully, but it works
             masterySkin.skinDefParams.gameObjectActivations = new SkinDefParams.GameObjectActivation[]
@@ -632,12 +619,6 @@ namespace BayoMod.Survivors.Bayo
                 {
                     gameObject = childLocator.FindChildGameObject("Sleeves"),
                     shouldActivate = false,
-                },
-                new SkinDefParams.GameObjectActivation
-                {
-                    gameObject = childLocator.FindChildGameObject("2ndBody"),
-                    shouldActivate = false
-
                 },
                 new SkinDefParams.GameObjectActivation
                 {
@@ -661,8 +642,7 @@ namespace BayoMod.Survivors.Bayo
             //adding the mesh replacements as above. 
             //if you don't want to replace the mesh (for example, you only want to replace the material), pass in null so the order is preserved
             artSkin.skinDefParams.meshReplacements = Modules.Skins.getMeshReplacements(assetBundle, defaultRendererinfos,
-                "meshBody",
-                "meshTech",
+                "meshBody1",
                 null,
                 null,
                 "meshLOpenHand",
@@ -675,13 +655,12 @@ namespace BayoMod.Survivors.Bayo
             //masterySkin has a new set of RendererInfos (based on default rendererinfos)
             //you can simply access the RendererInfos' materials and set them to the new materials for your skin.
             artSkin.skinDefParams.rendererInfos[0].defaultMaterial = assetBundle.LoadMaterial("artbody", true);
-            artSkin.skinDefParams.rendererInfos[1].defaultMaterial = assetBundle.LoadMaterial("artbodysmooth", true);
+            artSkin.skinDefParams.rendererInfos[1].defaultMaterial = assetBundle.LoadMaterial("lib");
             artSkin.skinDefParams.rendererInfos[2].defaultMaterial = assetBundle.LoadMaterial("lib");
-            artSkin.skinDefParams.rendererInfos[3].defaultMaterial = assetBundle.LoadMaterial("lib");
+            artSkin.skinDefParams.rendererInfos[3].defaultMaterial = assetBundle.LoadMaterial("artbody", true);
             artSkin.skinDefParams.rendererInfos[4].defaultMaterial = assetBundle.LoadMaterial("artbody", true);
             artSkin.skinDefParams.rendererInfos[5].defaultMaterial = assetBundle.LoadMaterial("artbody", true);
             artSkin.skinDefParams.rendererInfos[6].defaultMaterial = assetBundle.LoadMaterial("artbody", true);
-            artSkin.skinDefParams.rendererInfos[7].defaultMaterial = assetBundle.LoadMaterial("artbody", true);
 
             //here's a barebones example of using gameobjectactivations that could probably be streamlined or rewritten entirely, truthfully, but it works
             artSkin.skinDefParams.gameObjectActivations = new SkinDefParams.GameObjectActivation[]
@@ -709,7 +688,7 @@ namespace BayoMod.Survivors.Bayo
             };
             //simply find an object on your child locator you want to activate/deactivate and set if you want to activate/deacitvate it with this skin
 
-            skins.Add(artSkin);
+            //skins.Add(artSkin);
 
             #endregion
 
@@ -1023,15 +1002,11 @@ namespace BayoMod.Survivors.Bayo
                         }
                         if(victim.GetComponent<BayoSpinController>() == null)
                         {
-                            if (body.master) new SetFreezeOnBodyRequest(body.masterObjectId, 10f, true).Send(NetworkDestination.Clients);
+                            if (body.master) new SetFreezeOnBodyRequest(body.masterObjectId, 10f, true, damageInfo.attacker).Send(NetworkDestination.Clients);
                             forceNorm.y = 0f;
                             body.characterDirection.forward = forceNorm * -1;
 
                             BayoSpinController spinner = body.gameObject.AddComponent<BayoSpinController>();
-                            if (spinner)
-                            {
-                                spinner.bayoBody = damageInfo.attacker.GetComponent<CharacterBody>();
-                            }
                         }
                     }
                     victim.GetComponent<HealthComponent>().TakeDamageForce(forceVec, alwaysApply: true, disableAirControlUntilCollision: false);

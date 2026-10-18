@@ -15,12 +15,12 @@ PrefabInstance:
     - target: {fileID: 2309805475461933937, guid: 4d0f568cf28857f42865e92d7a4daad3,
         type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key1.b
-      value: 0.85490197
+      value: 0.6156863
       objectReference: {fileID: 0}
     - target: {fileID: 2309805475461933937, guid: 4d0f568cf28857f42865e92d7a4daad3,
         type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key1.g
-      value: 0.011764706
+      value: 0.007843138
       objectReference: {fileID: 0}
     - target: {fileID: 2309805475461933937, guid: 4d0f568cf28857f42865e92d7a4daad3,
         type: 3}
@@ -35,7 +35,7 @@ PrefabInstance:
     - target: {fileID: 5831149202856239648, guid: 4d0f568cf28857f42865e92d7a4daad3,
         type: 3}
       propertyPath: m_Name
-      value: backkick2
+      value: backkicke
       objectReference: {fileID: 0}
     - target: {fileID: 5831149202856239649, guid: 4d0f568cf28857f42865e92d7a4daad3,
         type: 3}
@@ -95,12 +95,12 @@ PrefabInstance:
     - target: {fileID: 5831149204009240648, guid: 4d0f568cf28857f42865e92d7a4daad3,
         type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key1.b
-      value: 0.85490197
+      value: 0.6156863
       objectReference: {fileID: 0}
     - target: {fileID: 5831149204009240648, guid: 4d0f568cf28857f42865e92d7a4daad3,
         type: 3}
       propertyPath: ColorModule.gradient.maxGradient.key1.g
-      value: 0.011764706
+      value: 0.007843138
       objectReference: {fileID: 0}
     - target: {fileID: 5831149204009240648, guid: 4d0f568cf28857f42865e92d7a4daad3,
         type: 3}

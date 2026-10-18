@@ -1,9 +1,10 @@
-﻿using RoR2;
-using UnityEngine;
-using BayoMod.Survivors.Bayo.SkillStates;
+﻿using BayoMod.Characters.Bayo;
 using BayoMod.Characters.Survivors.Bayo.SkillStates.M1;
-using EntityStates.Loader;
 using BayoMod.Characters.Survivors.Bayo.SkillStates.M1_Alt;
+using BayoMod.Survivors.Bayo.SkillStates;
+using EntityStates.Loader;
+using RoR2;
+using UnityEngine;
 
 namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
 {
@@ -28,6 +29,8 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
         protected float hopVelocity = 2.5f;
         protected Vector3 forwardDir;
         private Vector3 vfxPos;
+
+        private bool useAltPath = false;
         public bool inAltPath;
         public override void OnEnter()
         {
@@ -53,6 +56,8 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
             forwardDir = GetAimRay().direction;
             characterDirection.forward = forwardDir;
             rootMotionAccumulator = GetModelRootMotionAccumulator();
+
+            handEffect = true;
 
             base.OnEnter();
 
@@ -135,7 +140,8 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
                 cancel = true;
                 outer.SetNextState(new Dodge {
                     currentSwing = swingIndex,
-                    inAltPath = inAltPath,
+                    useAlt = this.useAltPath,
+                    inAltPath = this.inAltPath,
                     altSwing = altSwingIndex
                 });
                 inputBank.skill3.hasPressBeenClaimed = true;
@@ -181,7 +187,7 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
             {
                 if (inputBank.skill1.down)
                 {
-                    if ((swingIndex > 0 && inputBank.skill2.down) || inAltPath == true)
+                    if (useAltPath && (swingIndex > 0 && inputBank.skill2.down) || inAltPath == true)
                     {
                         SetAltStep();
                         return;
