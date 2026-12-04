@@ -96,6 +96,8 @@ namespace BayoMod.Survivors.Bayo
 
             Modules.Content.AddEntityState(typeof(Emote2));
 
+            Modules.Content.AddEntityState(typeof(Pose));
+
             Modules.Content.AddEntityState(typeof(e2temp));
 
             Modules.Content.AddEntityState(typeof(Strut));

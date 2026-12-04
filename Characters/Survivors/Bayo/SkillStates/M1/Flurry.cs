@@ -20,6 +20,7 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
         protected float hopVelocity = 1.25f;
         private uint sound = 0;
         protected bool flip = false;
+        private bool usingArt = false;
         public override void OnEnter()
         {
             attackStartPercentTime = 0f;
@@ -47,12 +48,12 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
             }
 
             sound = AkSoundEngine.PostEvent(3782729823, this.gameObject);
-            Util.PlaySound("flurry", this.gameObject);
             ReplacePrefabs(BayoAssets.pflur, BayoAssets.pflur2);
 
             SkinDef curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
             if (curSkin == BayoSurvivor.artSkin)
             {
+                usingArt = true;
                 gunName = gunName + "art";
             }
             fireEffect = BayoArtVFX.pflurf;
@@ -60,6 +61,8 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
             handEffect = true;
 
             base.OnEnter();
+
+            if(playVoice) Util.PlaySound("flurry", this.gameObject);
 
             if (characterMotor.isGrounded)
             {
@@ -108,6 +111,7 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
                     flip = false;
                     gunName = "muzrh";
                 }
+                if (usingArt) gunName = gunName + "art";
             }
             base.FireAttack();
         }

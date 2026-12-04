@@ -1,10 +1,12 @@
-﻿using EntityStates;
+﻿using BayoMod.Characters.Bayo;
 using BayoMod.Modules.Components;
-using RoR2;
-using UnityEngine;
-using RoR2.Projectile;
 using BayoMod.Survivors.Bayo;
+using BayoMod.Survivors.Bayo.Components;
 using BayoMod.Survivors.Bayo.SkillStates;
+using EntityStates;
+using RoR2;
+using RoR2.Projectile;
+using UnityEngine;
 
 namespace BayoMod.Characters.Survivors.Bayo.SkillStates.Weave
 {
@@ -18,6 +20,9 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.Weave
             fForce = 1f;
             voiceString = "stompabk";
             projpref = BayoAssets.footFast;
+            fProj = BayoArtVFX.fireFistDown;
+            eProj = BayoArtVFX.elecFistDown;
+            feet = true;
 
             base.OnEnter();
 

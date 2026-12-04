@@ -1,6 +1,7 @@
 ﻿using BayoMod.Characters.Bayo;
 using BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates;
 using BayoMod.Survivors.Bayo;
+using BayoMod.Survivors.Bayo.Components;
 using RoR2;
 
 namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
@@ -43,7 +44,12 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
             SkinDef curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
             if (curSkin == BayoSurvivor.artSkin)
             {
-                gunName = gunName + "art";
+                gunStr = gunStr + "art";
+                BayoController controller = this.gameObject.GetComponent<BayoController>();
+                if (!controller.handsFire)
+                {
+                    swingSoundString = "e4";
+                }
             }
 
             base.OnEnter();

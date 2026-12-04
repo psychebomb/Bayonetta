@@ -4,19 +4,23 @@ Adds Bayonetta from the Bayonetta series, a versatile melee-ranged hybrid charac
 Multiplayer Compatible! (from what I've tested)
 Feel free to message me (ppsychee) on the RoR2 Modding Discord for any issues that arise, as well as for any general feedback!!
 
+You can change the vfx elements used by Bayo's hands/feet in the "Beyond" skin with emote buttons! (6 and 7 by default)
+
 ## Videos
 
 A Special thanks goes to <a href="https://thunderstore.io/package/LONK/">LONK</a> for creating all the trailer videos for this mod!!
+
+[![Risk Of Rain 2 x Bayonetta Update](https://img.youtube.com/vi/GC8iqAjYb6U/0.jpg)](https://www.youtube.com/watch?v=GC8iqAjYb6U "Risk Of Rain 2 x Bayonetta Update")
 
 [![BAYONETTA ROR2 MOD TRAILER 2](https://img.youtube.com/vi/AeAyaLMV3to/0.jpg)](https://www.youtube.com/watch?v=AeAyaLMV3to "BAYONETTA ROR2 MOD TRAILER 2")
 
 [![BAYONETTA ROR2 MOD TRAILER](https://img.youtube.com/vi/2o8AFYMIa6M/0.jpg)](https://www.youtube.com/watch?v=2o8AFYMIa6M "BAYONETTA ROR2 MOD TRAILER")
 
 ## Screenshots
-<img src="https://github.com/psychebomb/Bayonetta/blob/master/uploadthings/select.jpg?raw=true"/>
-<img src="https://github.com/psychebomb/Bayonetta/blob/master/uploadthings/boooom.jpg?raw=true"/>
+<img src="https://github.com/psychebomb/Bayonetta/blob/master/uploadthings/select2.jpg?raw=true"/>
+<img src="https://github.com/psychebomb/Bayonetta/blob/master/uploadthings/kaboom.jpg?raw=true"/>
 <img src="https://github.com/psychebomb/Bayonetta/blob/master/uploadthings/djump.jpg?raw=true"/>
-<img src="https://github.com/psychebomb/Bayonetta/blob/master/uploadthings/flurry.jpg?raw=true"/>
+<img src="https://github.com/psychebomb/Bayonetta/blob/master/uploadthings/flurry2.jpg?raw=true"/>
 <img src="https://github.com/psychebomb/Bayonetta/blob/master/uploadthings/bayogif.gif?raw=true"/>
 
 ## Skills
@@ -110,6 +114,12 @@ Bayonetta has special interactions with items that reduce cooldowns:
 - Extra skills
 - Polish VFX
 - Other secret stuff
+
+## Lore Skin Credits
+- VCR: Model and rig
+- Anartoast: Concept art and design
+- PlNK: Logbook entry and design help
+- Lonk: design help and coordination
 
 ## Credits
 - rob + TimeSweeper: For the character template

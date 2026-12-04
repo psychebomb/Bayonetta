@@ -16,6 +16,8 @@ namespace BayoMod.Survivors.Bayo.SkillStates
         protected float earlyExit = 0.3f;
         protected string swing = "heelkick";
         protected GameObject sEffect = BayoAssets.heelk;
+        protected GameObject fEffect = BayoArtVFX.heelkf;
+        protected GameObject eEffect = BayoArtVFX.heelke;
         protected Vector3 upForce = 16f * Vector3.up;
 
         public override void OnEnter()
@@ -39,8 +41,8 @@ namespace BayoMod.Survivors.Bayo.SkillStates
             swingSoundString = swing;
             swingEffectPrefab = sEffect;
             handEffect = false;
-            fireEffect = BayoArtVFX.heelkf;
-            elecEffect = BayoArtVFX.heelke;
+            fireEffect = fEffect;
+            elecEffect = eEffect;
 
             rootMotionAccumulator = GetModelRootMotionAccumulator();
             PlayAnimation("Body", "HeelKick", "Slash.playbackRate", duration);

@@ -1,13 +1,16 @@
-﻿using RoR2;
-using UnityEngine;
-using BayoMod.Survivors.Bayo.SkillStates;
-using RoR2.CameraModes;
-using UnityEngine.Networking;
-using BayoMod.Survivors.Bayo;
-using EntityStates;
-using RoR2.Projectile;
+﻿using BayoMod.Characters.Bayo;
 using BayoMod.Characters.Survivors.Bayo.SkillStates.Emotes;
+using BayoMod.Modules;
 using BayoMod.Modules.Components;
+using BayoMod.Survivors.Bayo;
+using BayoMod.Survivors.Bayo.Components;
+using BayoMod.Survivors.Bayo.SkillStates;
+using EntityStates;
+using RoR2;
+using RoR2.CameraModes;
+using RoR2.Projectile;
+using UnityEngine;
+using UnityEngine.Networking;
 
 namespace BayoMod.Characters.Survivors.Bayo.SkillStates.PunishStates
 {
@@ -33,6 +36,9 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.PunishStates
         protected CameraRigController Camera;
         private bool hasVoiced = false;
 
+        public GameObject fProj = BayoArtVFX.fireFistDown;
+        public GameObject eProj = BayoArtVFX.elecFistDown;
+
         public override void OnEnter()
         {
 
@@ -53,9 +59,28 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.PunishStates
             inputBank.moveVector = Vector3.zero;
             characterMotor.moveDirection = forwardDir;
             characterDirection.moveVector = forwardDir;
+            ArtVFX();
 
             base.OnEnter();
 
+        }
+
+        protected virtual void ArtVFX()
+        {
+            SkinDef curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
+            if (curSkin != BayoSurvivor.artSkin)
+            {
+                return;
+            }
+            BayoController controller = this.gameObject.GetComponent<BayoController>();
+            if (controller.feetFire)
+            {
+                projectilePrefab = fProj;
+            }
+            else
+            {
+                projectilePrefab = eProj;
+            }
         }
         protected bool CanDodge()
         {
@@ -100,7 +125,15 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.PunishStates
                 if (!hasVoiced)
                 {
                     hasVoiced = true;
-                    Util.PlaySound("punishend", this.gameObject);
+                    SkinDef curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
+                    if (curSkin != BayoSurvivor.artSkin && Config.defaultVoice.Value == true)
+                    {
+                        Util.PlaySound("punishend", this.gameObject);
+                    }
+                    if (curSkin == BayoSurvivor.artSkin && Config.artVoice.Value == true)
+                    {
+                        Util.PlaySound("punishend", this.gameObject);
+                    }
                 }
             }
             if (isAuthority && stopwatch >= fireTime)

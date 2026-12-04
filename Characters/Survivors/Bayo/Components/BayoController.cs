@@ -17,8 +17,8 @@ namespace BayoMod.Survivors.Bayo.Components
         }
 
         public WeaponState currentWeapon = WeaponState.Guns;
-        public bool handsFire = false;
-        public bool feetFire = true;
+        public bool handsFire = true;
+        public bool feetFire = false;
 
         private int RHOpen;
         private int RHGun;
@@ -101,11 +101,11 @@ namespace BayoMod.Survivors.Bayo.Components
         }
         public void ChangeHands()
         {
-            handsFire = !handsFire;
+            this.handsFire = !handsFire;
         }
         public void ChangeFeet()
         {
-            feetFire = !feetFire;
+            this.feetFire = !feetFire;
         }
         private void LateUpdate()
         {

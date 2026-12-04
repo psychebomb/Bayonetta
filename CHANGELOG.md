@@ -1,4 +1,9 @@
 ## Changelog
+- 0.6.0
+    - Added a new skin "Beyond", a lore skin that now takes place as Bayo's default skin. Has its own vfx, and an option to change vfx elements with emote buttons 6 and 7!!
+    - Added config options to enable/disable Bayo's voice for her default skins and the lore skin
+    - Made Bayo slightly smaller
+    - Added a new entry to Bayo's logbook, written by PlNK!
 - 0.5.6
     - Fixed issue that would cause the GAME TO CRASH shortly after using a wicked weave
     - Non-flying enemies now explode when thrown onto a surface by bayo's grab punish attack

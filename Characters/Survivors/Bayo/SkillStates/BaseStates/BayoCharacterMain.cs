@@ -1,13 +1,14 @@
-﻿using RoR2;
-using EntityStates;
-using UnityEngine;
-using BayoMod.Modules.Components;
+﻿using BayoMod.Characters.Bayo;
+using BayoMod.Characters.Survivors.Bayo.SkillStates.ClimaxStates;
 using BayoMod.Characters.Survivors.Bayo.SkillStates.Emotes;
 using BayoMod.Characters.Survivors.Bayo.SkillStates.PunishStates;
-using BayoMod.Characters.Survivors.Bayo.SkillStates.ClimaxStates;
-using BayoMod.Survivors.Bayo;
 using BayoMod.Characters.Survivors.Bayo.SkillStates.TrailerStates;
+using BayoMod.Modules.Components;
+using BayoMod.Survivors.Bayo;
 using BayoMod.Survivors.Bayo.Components;
+using EntityStates;
+using RoR2;
+using UnityEngine;
 
 namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
 {
@@ -22,12 +23,13 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
         private GameObject wingPrefab;
         private GameObject wingInstance;
         private GameObject jumpPrefab = BayoAssets.djump;
+        private bool useArtSkin = false;
 
         private float handWatch = 0f;
         private float feetWatch = 0f;
         private bool countHands = false;
         private bool countFeet = false;
-        private float changeCooldown = 0.3f;
+        private float changeCooldown = 0.4f;
 
         public override void OnEnter()
         {
@@ -35,6 +37,11 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
             pTracker = GetComponent<PunishTracker>();
             tracker = GetComponent<BayoTracker>();
             controller = GetComponent<BayoController>();
+            SkinDef curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
+            if (curSkin == BayoSurvivor.artSkin)
+            {
+                useArtSkin = true;
+            }
             base.OnEnter();
         }
         public override void FixedUpdate()
@@ -60,7 +67,7 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
                 }
             }
 
-            if (Util.HasEffectiveAuthority(gameObject))
+            if (isAuthority)
             {
                 if (characterMotor.isGrounded)
                 {
@@ -90,18 +97,56 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
                         outer.SetNextState(new StrutNew());
                         return;
                     }
+                    /*
+                    if (Input.GetKeyDown(KeyCode.Alpha8))
+                    {
+                        outer.SetNextState(new Emotes.Pose());
+                        return;
+                    
+                    */
                 }
-                if (Input.GetKeyDown(Modules.Config.emote6Keybind.Value))
+                if (Input.GetKeyDown(Modules.Config.emote6Keybind.Value) && !countHands && useArtSkin)
                 {
-                    controller.ChangeHands();
+                    this.controller.ChangeHands();
                     countHands = true;
+
+                    if (controller.handsFire)
+                    {
+                        EffectManager.SimpleMuzzleFlash(BayoArtVFX.fireChange, this.gameObject, "muzrhart", true);
+                        EffectManager.SimpleMuzzleFlash(BayoArtVFX.fireChange, this.gameObject, "muzlhart", true);
+                        Util.PlaySound("changef", this.gameObject);
+                    }
+                    else
+                    {
+                        EffectManager.SimpleMuzzleFlash(BayoArtVFX.elecChange, this.gameObject, "muzrhart", true);
+                        EffectManager.SimpleMuzzleFlash(BayoArtVFX.elecChange, this.gameObject, "muzlhart", true);
+                        Util.PlaySound("changee", this.gameObject);
+                    }
                 }
-                if (Input.GetKeyDown(Modules.Config.emote7Keybind.Value))
+                if (Input.GetKeyDown(Modules.Config.emote7Keybind.Value) && !countFeet && useArtSkin)
                 {
                     controller.ChangeFeet();
-                    countHands = true;
-                }
+                    countFeet = true;
 
+                    if (controller.feetFire)
+                    {
+                        EffectManager.SimpleMuzzleFlash(BayoArtVFX.fireChange, this.gameObject, "muzrf", true);
+                        EffectManager.SimpleMuzzleFlash(BayoArtVFX.fireChange, this.gameObject, "muzlf", true);
+                        Util.PlaySound("changef", this.gameObject);
+                    }
+                    else
+                    {
+                        EffectManager.SimpleMuzzleFlash(BayoArtVFX.elecChange, this.gameObject, "muzrf", true);
+                        EffectManager.SimpleMuzzleFlash(BayoArtVFX.elecChange, this.gameObject, "muzlf", true);
+                        Util.PlaySound("changee", this.gameObject);
+                    }
+                }
+                /*
+                if (Input.GetKeyDown(KeyCode.Alpha9))
+                {
+                    outer.SetNextState(new BatsWithinChargeUp());
+                    return;
+                }
                 /*
                 if (cTracker)
                 {

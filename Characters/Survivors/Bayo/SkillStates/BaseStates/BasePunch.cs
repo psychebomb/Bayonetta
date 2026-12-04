@@ -89,7 +89,7 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
         protected override void EnterAttack()
         {
             hasFired = true;
-            if (voice) { Util.PlaySound(voiceString, gameObject); }
+            if (voice && playVoice) { Util.PlaySound(voiceString, gameObject); }
 
             if (isAuthority)
             {

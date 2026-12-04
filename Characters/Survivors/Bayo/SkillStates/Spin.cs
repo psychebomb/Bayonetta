@@ -15,14 +15,13 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates
         {
             dur = 1.6f; 
             damage = 1.5f;
-            blastDamage = 0.6f;
+            blastDamage = 0.5f;
             blastRadius = 30f;
             fireFreq = 0.24f;
             attackEnd = 0.625f;
             muzName = "muzrf";
             frTime = 0.1f;
             damageType = DamageType.Stun1s;
-            Util.PlaySound("spin", this.gameObject);
             clear = false;
             hgn = "CoverGroup2";
             hbn = "Envelop2";
@@ -32,6 +31,7 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates
             eleceff = BayoArtVFX.spine;
             m2Refund = true;
             base.OnEnter();
+            if(playVoice) Util.PlaySound("spin", this.gameObject);
         }
 
         public override void FixedUpdate()

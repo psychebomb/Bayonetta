@@ -85,16 +85,10 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
 
             GameObject dam = BayoAssets.sum;
             SkinDef curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
-            if (curSkin == BayoSurvivor.artSkin)
+            Util.PlaySound("portalsum", this.gameObject);
+            if (curSkin != BayoSurvivor.artSkin && isAuthority)
             {
-                usingArtSkin = true;
-                BayoController controller = this.gameObject.GetComponent<BayoController>();
-                fireFist = controller.handsFire;
-            }
-            else
-            {
-                if (isAuthority) EffectManager.SimpleMuzzleFlash(dam, this.gameObject, "DamageCenter", true);
-                Util.PlaySound("portalsum", this.gameObject);
+                EffectManager.SimpleMuzzleFlash(dam, this.gameObject, "DamageCenter", true);
             }
 
             base.OnEnter();
@@ -136,16 +130,24 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
 
             PlayAnimation("Body", animName, "Slash.playbackRate", animDur);
 
-            if (usingArtSkin)
+            if (curSkin == BayoSurvivor.artSkin)
             {
-                if (fireFist)
+                if (isAuthority)
                 {
-                    projectilePrefab = BayoArtVFX.fireFist;
-                }
-                else
-                {
-                    projectilePrefab = BayoArtVFX.elecFist;
-                    spawnEffect = BayoArtVFX.elecFistSpawn;
+                    BayoController controller = this.gameObject.GetComponent<BayoController>();
+
+                    if (controller.handsFire)
+                    {
+                        projectilePrefab = BayoArtVFX.fireFist;
+                        EffectManager.SimpleMuzzleFlash(BayoArtVFX.fireCharge, this.gameObject, "muzrhart", true);
+                        EffectManager.SimpleMuzzleFlash(BayoArtVFX.fireCharge, this.gameObject, "muzlhart", true);
+                    }
+                    else
+                    {
+                        projectilePrefab = BayoArtVFX.elecFist;
+                        EffectManager.SimpleMuzzleFlash(BayoArtVFX.elecCharge, this.gameObject, "muzrhart", true);
+                        EffectManager.SimpleMuzzleFlash(BayoArtVFX.elecCharge, this.gameObject, "muzlhart", true);
+                    }
                 }
                 fast = true;
                 fireProj = duration * attackStartPercentTime;
@@ -308,12 +310,14 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.M1
             {
                 ProjectileManager.instance.FireProjectile(projectilePrefab, pos, Util.QuaternionSafeLookRotation(dir), base.gameObject, damageStat * weaveDamage, weaveForce, Util.CheckRoll(critStat, base.characterBody.master), DamageColorIndex.Default, null, -1,DamageTypeCombo.GenericPrimary);
             }
+            /*
             if (usingArtSkin)
             {
                 pos = pos - (dir.normalized * 4f);
                 pos.y += 3.75f;
                 EffectManager.SimpleEffect(spawnEffect, pos, Util.QuaternionSafeLookRotation(dir), true);
             }
+            */
         }
         private void SetCamera()
         {

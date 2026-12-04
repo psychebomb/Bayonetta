@@ -1,4 +1,5 @@
 ﻿using BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates;
+using BayoMod.Modules;
 using BayoMod.Survivors.Bayo;
 using RoR2;
 
@@ -8,6 +9,7 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.Emotes
     {
         private uint sound;
         private bool voiced = false;
+        private bool playVoice = false;
 
         public Modules.Config.LongTaunt voiceOption;
         public override void OnEnter()
@@ -33,6 +35,20 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.Emotes
             voiceOption = Modules.Config.longTaunt.Value;
 
             SkinDef curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
+
+            if (curSkin != BayoSurvivor.artSkin && Config.defaultVoice.Value == true)
+            {
+                playVoice = true;
+            }
+            if (curSkin == BayoSurvivor.artSkin && Config.artVoice.Value == true)
+            {
+                playVoice = true;
+            }
+
+            if (!playVoice)
+            {
+                return;
+            }
 
             switch (voiceOption)
             {

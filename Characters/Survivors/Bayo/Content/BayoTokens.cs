@@ -26,15 +26,15 @@ namespace BayoMod.Survivors.Bayo
              + "< ! > The added armor and slow effect from witch time gives Bayonetta a much needed layer of protection from up-close threats. Use witch time as an opportunity to close the gap and use Bayonetta's high-damaging short range options." + Environment.NewLine + Environment.NewLine
              + "< ! > Many of Bayonetta's moves can be cancelled early with a jump. All of Bayonetta's moves are cancellable with Dodge." + Environment.NewLine + Environment.NewLine
              + "< ! > Similar to the effects of witch time, heavier enemies below half health will also receive more knockback from Bayonetta's moves." + Environment.NewLine + Environment.NewLine
-             + "< ! > Repeatedly pressing the primary skill button during a punish attack will speed up the attack." + Environment.NewLine + Environment.NewLine;
+             + "< ! > You can change the elements that the hands/feet use while using the 'Beyond' skin with emote buttons (6 and 7 by default)!" + Environment.NewLine + Environment.NewLine;
 
             string outro = "..and so she left, still in search for answers to her mysterious destiny.";
             string outroFailure = "..and so she vanished, but as long as there is light, THE SHADOW REMAINS CAST!";
 
             Language.Add(prefix + "NAME", "Bayonetta");
             Language.Add(prefix + "DESCRIPTION", desc);
-            Language.Add(prefix + "SUBTITLE", "The Left Eye of Darkness");
-            Language.Add(prefix + "LORE", "girl idfk its just bayonetta");
+            Language.Add(prefix + "SUBTITLE", "The Umbran Witch");
+            Language.Add(prefix + "LORE", "//-- INTERCEPTED COMMUNICATIONS, HIGH COURT ENCLAVE 21132181 --//\r\n\r\n\r\n''I daredn't send her for this mission. It is too critical a task, and she cannot be trusted!''\r\n\r\n''Precisely what are your concerns regarding her viability for the mission?''\r\n\r\n''She's a TRAITOR! Years away from the Court, doing lowly mercenary work. She flaunts our technology in the presence of lay men, sullying the sanctity of our creations. And her father-''\r\n\r\n''What of her father?! She was raised by the Court, she is one of our most accomplished agents, and the 'lowly mercenary work' she has done, has saved countless lives and brought us invaluable knowledge of the systems outside of our reach. I will not stand for you piling such disgrace on her!''\r\n\r\n''You're blind to it. You refuse to see the risk she brings to our mission, to our cause, to our journey. Petrichor V is a veritable OASIS of knowledge to be carefully inspected, not to be blown open by such a barbarous emissary as she! She is a liability, and I will not let this critical rescue operation be handled by that sullied bitc-''\r\n\r\n''You will NOT speak of my daughter this way! OUT OF MY SIGHT. NOW!''\r\n\r\n\r\n//-- END OF RECORDING --//");
             Language.Add(prefix + "OUTRO_FLAVOR", outro);
             Language.Add(prefix + "OUTRO_FAILURE", outroFailure);
             Language.Add(prefix + "PUNISH_PROMPT", "Punish!");
@@ -42,7 +42,7 @@ namespace BayoMod.Survivors.Bayo
             #region Skins
             Language.Add(prefix + "BAYO1_SKIN_NAME", "Remembrance");
             Language.Add(prefix + "BAYO2_SKIN_NAME", "Famed");
-            Language.Add(prefix + "ART_SKIN_NAME", "Rogue");
+            Language.Add(prefix + "ART_SKIN_NAME", "Beyond");
             #endregion
 
             #region Passive

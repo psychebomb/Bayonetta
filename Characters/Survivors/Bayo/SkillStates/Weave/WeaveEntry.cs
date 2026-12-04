@@ -34,7 +34,7 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.Weave
             base.OnEnter();
 
             if (NetworkServer.active) base.characterBody.AddBuff(RoR2Content.Buffs.Slow50);
-            Util.PlaySound("portalsum", this.gameObject);
+            Util.PlaySound("weaveEntry", this.gameObject);
 
             this.gameObject.AddComponent<BayoTracker>();
             this.tracker = base.GetComponent<BayoTracker>();
@@ -51,7 +51,7 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.Weave
             if (base.cameraTargetParams) aimRequest = base.cameraTargetParams.RequestAimType((CameraTargetParams.AimType)UnseenHand.abilityAimType);
 
             GameObject dam = BayoAssets.sum;
-            EffectManager.SimpleMuzzleFlash(dam, this.gameObject, "DamageCenter", true);
+            //EffectManager.SimpleMuzzleFlash(dam, this.gameObject, "DamageCenter", true);
 
         }
 

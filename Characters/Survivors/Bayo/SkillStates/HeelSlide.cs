@@ -130,7 +130,7 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates
             if(isAuthority && !hasStarted && stopwatch>= 0.4f)
             {
                 fireTime = 0.15f / attackSpeedStat;
-                Util.PlaySound("fallslide", this.gameObject);
+                if (playVoice) Util.PlaySound("fallslide", this.gameObject);
                 Util.PlaySound("heelslide", this.gameObject);
                 hasStarted = true;
             }

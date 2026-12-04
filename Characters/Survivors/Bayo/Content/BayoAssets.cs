@@ -116,8 +116,8 @@ namespace BayoMod.Survivors.Bayo
         #endregion
 
         internal static Sprite bayo1icon;
-
         internal static Sprite bayo2icon;
+        internal static Sprite bayoArtIcon;
 
         public static void Init(AssetBundle assetBundle)
         {
@@ -824,6 +824,7 @@ namespace BayoMod.Survivors.Bayo
         {
             bayo1icon = _assetBundle.LoadAsset<Sprite>("texBayoIcon");
             bayo2icon = _assetBundle.LoadAsset<Sprite>("texBayo2Icon");
+            bayoArtIcon = _assetBundle.LoadAsset<Sprite>("texBayoArtIcon");
         }
     }
 }

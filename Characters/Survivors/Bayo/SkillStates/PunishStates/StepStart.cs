@@ -96,8 +96,6 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.PunishStates
                 return;
             }
 
-            Util.PlaySound("pstart", this.gameObject);
-
             cameraParams = ScriptableObject.CreateInstance<CharacterCameraParams>();
             cameraParams.name = "PunishZoom";
             cameraParams.data.wallCushion = 0.1f;
@@ -135,6 +133,8 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.PunishStates
             PlayAnimation("Body", animName);
 
             base.OnEnter();
+
+            if (playVoice) Util.PlaySound("pstart", this.gameObject);
 
         }
         public override void FixedUpdate()

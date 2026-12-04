@@ -1,7 +1,11 @@
 ﻿using BayoMod.Characters.Bayo;
+using BayoMod.Modules;
+using BayoMod.Survivors.Bayo.Components;
 using EntityStates;
 using RoR2;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.Networking;
 
 namespace BayoMod.Survivors.Bayo.SkillStates
 {
@@ -9,12 +13,17 @@ namespace BayoMod.Survivors.Bayo.SkillStates
     {
 
         public static string enterSoundString = "fallslide";
+        public static string wooshSound = "fallstart";
 
         protected float duration = 0.44f;
 
         private RootMotionAccumulator rootMotionAccumulator;
 
         private GameObject swingEffectPrefab;
+        private GameObject fireEffect = BayoArtVFX.fallkf;
+        private GameObject elecEffect = BayoArtVFX.fallke;
+        private bool useFire = false;
+        private bool useElec = false;
 
         private GameObject loopEffectInstance;
 
@@ -24,8 +33,6 @@ namespace BayoMod.Survivors.Bayo.SkillStates
             base.OnEnter();
             rootMotionAccumulator = GetModelRootMotionAccumulator();
             PlayAnimation("Body", "FallKickStart", "Slash.playbackRate", duration);
-            Util.PlaySound(enterSoundString, gameObject);
-            Util.PlaySound("fallstart", gameObject);
             characterMotor.Motor.ForceUnground();
             characterMotor.disableAirControlUntilCollision = false;
             characterMotor.velocity.y = 0f;
@@ -41,25 +48,60 @@ namespace BayoMod.Survivors.Bayo.SkillStates
             {
                 swingEffectPrefab = BayoAssets.fallk2;
             }
-            else
+            else if (isAuthority)
             {
-                swingEffectPrefab = BayoArtVFX.fallkf;
+                BayoController controller = this.gameObject.GetComponent<BayoController>();
+                if (controller.feetFire)
+                {
+                    useFire = true;
+                }
+                else
+                {
+                    useElec = true;
+                }
             }
+
+            bool playVoice = false;
+
+            if (curSkin != BayoSurvivor.artSkin && Config.defaultVoice.Value == true)
+            {
+                playVoice = true;
+            }
+            if (curSkin == BayoSurvivor.artSkin && Config.artVoice.Value == true)
+            {
+                playVoice = true;
+            }
+
+            if (playVoice) Util.PlaySound(enterSoundString, gameObject);
+
             if (childLocator)
             {
                 Transform transform = childLocator.FindChild("SwingCenter") ?? base.characterBody.coreTransform;
                 Quaternion rot = transform.rotation;
                 if (transform)
                 {
-                    loopEffectInstance = Object.Instantiate(swingEffectPrefab, transform.position, rot);
-                    //EffectManager.SpawnEffect(loopEffectPrefab, new EffectData
-                    //{
-                    //    origin = transform.position,
-                    //    rotation = transform.rotation
-                    //}, true);
-                    loopEffectInstance.transform.parent = transform;
+                    if (useFire && fireEffect)
+                    {
+                        loopEffectInstance = Object.Instantiate(fireEffect, transform.position, rot);
+                        loopEffectInstance.transform.parent = transform;
+                        wooshSound = "fallstart";
+                    }
+                    else if (useElec && elecEffect)
+                    {
+                        loopEffectInstance = Object.Instantiate(elecEffect, transform.position, rot);
+                        loopEffectInstance.transform.parent = transform;
+                        wooshSound = "e4";
+                    }
+                    else if (swingEffectPrefab)
+                    {
+                        loopEffectInstance = Object.Instantiate(swingEffectPrefab, transform.position, rot);
+                        loopEffectInstance.transform.parent = transform;
+                        wooshSound = "fallstart";
+                    }
                 }
             }
+
+            Util.PlaySound(wooshSound, gameObject);
         }
 
         public override void FixedUpdate()
@@ -82,8 +124,21 @@ namespace BayoMod.Survivors.Bayo.SkillStates
 
         public override void OnExit()
         {
-            loopEffectInstance.transform.parent = null;
+            if(loopEffectInstance) loopEffectInstance.transform.parent = null;
             base.OnExit();
+        }
+        public override void OnSerialize(NetworkWriter writer)
+        {
+            base.OnSerialize(writer);
+            writer.Write(useFire);
+            writer.Write(useElec);
+        }
+
+        public override void OnDeserialize(NetworkReader reader)
+        {
+            base.OnDeserialize(reader);
+            useFire = reader.ReadBoolean();
+            useElec = reader.ReadBoolean();
         }
     }
 }

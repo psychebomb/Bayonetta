@@ -2,6 +2,7 @@
 using EntityStates.Merc;
 using EntityStates;
 using RoR2;
+using BayoMod.Characters.Bayo;
 
 namespace BayoMod.Survivors.Bayo.SkillStates
 {
@@ -10,8 +11,10 @@ namespace BayoMod.Survivors.Bayo.SkillStates
         public override void OnEnter()
         {
             swing = "land";
-            sEffect = BayoAssets.slam;
-            if (isAuthority) EffectManager.SimpleMuzzleFlash(BayoAssets.falle, gameObject, muzzleString, true);
+            sEffect = BayoAssets.falle;
+            fEffect = BayoArtVFX.fallef;
+            eEffect = BayoArtVFX.fallee;
+            if (isAuthority) EffectManager.SimpleMuzzleFlash(BayoAssets.slam, gameObject, muzzleString, true);
             base.OnEnter();
             duration = 0.85f;
             upForce = 8 * Vector3.up;

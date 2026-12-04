@@ -1,8 +1,9 @@
-﻿using RoR2;
-using UnityEngine;
-using BayoMod.Survivors.Bayo;
-using RoR2.Projectile;
+﻿using BayoMod.Survivors.Bayo;
+using BayoMod.Survivors.Bayo.Components;
+using RoR2;
 using RoR2.CameraModes;
+using RoR2.Projectile;
+using UnityEngine;
 
 
 namespace BayoMod.Characters.Survivors.Bayo.SkillStates.PunishStates
@@ -19,6 +20,26 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.PunishStates
             base.OnEnter();
         }
 
+        protected override void ArtVFX()
+        {
+            SkinDef curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
+            if (curSkin != BayoSurvivor.artSkin)
+            {
+                return;
+            }
+
+            fireTime = 0.48f;
+
+            BayoController controller = this.gameObject.GetComponent<BayoController>();
+            if (controller.handsFire)
+            {
+                projectilePrefab = fProj;
+            }
+            else
+            {
+                projectilePrefab = eProj;
+            }
+        }
         public override void FixedUpdate()
         {
             base.FixedUpdate();

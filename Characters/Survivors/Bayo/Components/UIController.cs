@@ -18,10 +18,13 @@ namespace BayoMod.Characters.Survivors.Bayo.Components
             switch (body.skinIndex)
             {
                 case 1:
+                    body.portraitIcon = BayoAssets.bayo1icon.texture;
+                    break;
+                case 2:
                     body.portraitIcon = BayoAssets.bayo2icon.texture;
                     break;
                 default:
-                    body.portraitIcon = BayoAssets.bayo1icon.texture;
+                    body.portraitIcon = BayoAssets.bayoArtIcon.texture;
                     break;
             }
         }

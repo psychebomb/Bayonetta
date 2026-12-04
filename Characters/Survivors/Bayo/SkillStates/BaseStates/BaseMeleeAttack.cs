@@ -15,6 +15,9 @@ using EntityStates.LunarWisp;
 using BayoMod.Survivors.Bayo.Components;
 using EntityStates.Mage.Weapon;
 using EntityStates.GoldGat;
+using BayoMod.Characters.Bayo;
+using EntityStates.LemurianMonster;
+using BayoMod.Modules;
 
 namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
 {
@@ -43,6 +46,7 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
         protected string hitSoundString = "hit";
         protected string muzzleString = "SwingCenter";
         protected string playbackRateParam = "Slash.playbackRate";
+        protected string gunSound = "shoot";
         protected GameObject swingEffectPrefab;
         protected GameObject loopEffectPrefab;
         protected GameObject loopEffectInstance;
@@ -89,14 +93,21 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
         private bool refunded = false;
 
         protected GameObject fireEffect;
-
         protected GameObject elecEffect;
 
         protected bool handEffect = false;
+        protected SkinDef curSkin;
+        protected bool playVoice = false;
+        private bool fireLoop = false;
+        private bool elecLoop = false;
+        private GameObject fireMuz = BayoArtVFX.fireMuz;
+        private GameObject elecMuz = BayoArtVFX.elecMuz;
+
         public override void OnEnter()
         {
             base.OnEnter();
             ChooseArtVFX();
+            DecidePlayVoice();
             animator = GetModelAnimator();
             StartAimMode(0.5f + duration, false);
             inHitPause = false;
@@ -143,22 +154,30 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
             {
                 EffectManager.SimpleMuzzleFlash(swingEffectPrefab, gameObject, muzzleString, true);
             }
-            else if (loopEffectPrefab)
+            else if (!swingEffectPrefab)
             {
                 ChildLocator childLocator = GetModelChildLocator();
                 if (childLocator)
                 {
                     Transform transform = childLocator.FindChild(muzzleString) ?? base.characterBody.coreTransform;
-                    Quaternion rot = transform.rotation;
                     if (transform)
                     {
-                        loopEffectInstance = Object.Instantiate(loopEffectPrefab, transform.position, rot);
-                        //EffectManager.SpawnEffect(loopEffectPrefab, new EffectData
-                        //{
-                        //    origin = transform.position,
-                        //    rotation = transform.rotation
-                        //}, true);
-                        loopEffectInstance.transform.parent = transform;
+                        Quaternion rot = transform.rotation;
+                        if (fireLoop && fireEffect)
+                        {
+                            loopEffectInstance = Object.Instantiate(fireEffect, transform.position, rot);
+                            loopEffectInstance.transform.parent = transform;
+                        }
+                        else if (elecLoop && elecEffect)
+                        {
+                            loopEffectInstance = Object.Instantiate(elecEffect, transform.position, rot);
+                            loopEffectInstance.transform.parent = transform;
+                        }
+                        else if (loopEffectPrefab)
+                        {
+                            loopEffectInstance = Object.Instantiate(loopEffectPrefab, transform.position, rot);
+                            loopEffectInstance.transform.parent = transform;
+                        }
                     }
                 }
             }
@@ -277,7 +296,7 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
         {
             hasFired = true;
             characterDirection.forward = GetAimRay().direction;
-            if (voice) { Util.PlaySound(voiceString, gameObject); }
+            if (voice && playVoice) { Util.PlaySound(voiceString, gameObject); }
             
             if (isAuthority)
             {
@@ -377,7 +396,26 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
         private void FireBullet()
         {
             Ray aimRay = shootRay;
-            EffectManager.SimpleMuzzleFlash(gunMuz, gameObject, gunName, false);
+            if (isAuthority)
+            {
+                if(curSkin == BayoSurvivor.artSkin)
+                {
+                    BayoController controller = this.gameObject.GetComponent<BayoController>();
+
+                    if ((controller.handsFire && handEffect) || (controller.feetFire && !handEffect))
+                    {
+                        EffectManager.SimpleMuzzleFlash(fireMuz, gameObject, gunName, true);
+                    }
+                    else
+                    {
+                        EffectManager.SimpleMuzzleFlash(elecMuz, gameObject, gunName, true);
+                    }
+                }
+                else
+                {
+                    EffectManager.SimpleMuzzleFlash(gunMuz, gameObject, gunName, true);
+                }
+            }
             AddRecoil(-0.4f * recoilAmplitude, -0.8f * recoilAmplitude, -0.3f * recoilAmplitude, 0.3f * recoilAmplitude);
             if (isAuthority)
             {
@@ -404,12 +442,12 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
                 bulletAttack.Fire();
             }
             characterBody.AddSpreadBloom(spreadBloomValue);
-            Util.PlaySound("shoot", gameObject);
+            Util.PlaySound(gunSound, this.gameObject);
         }
 
         protected void ReplacePrefabs(GameObject pref1, GameObject pref2)
         {
-            SkinDef curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
+            curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
             if(curSkin == BayoSurvivor.defaultSkin)
             {
                 loopEffectPrefab = pref1;
@@ -439,52 +477,104 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
 
         private void ChooseArtVFX()
         {
-            SkinDef curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
+            curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
+            bool handFire = true;
+            bool feetFire = false;
             if (curSkin != BayoSurvivor.artSkin)
             {
                 return;
             }
+
             BayoController controller = this.gameObject.GetComponent<BayoController>();
+            if (!controller.handsFire) handFire = false;
+            if (controller.feetFire) feetFire = true;
+
             if (handEffect)
             {
-                if (controller.handsFire)
+                if (handFire)
                 {
-                    if(swingEffectPrefab) swingEffectPrefab = fireEffect;
-                    loopEffectPrefab = fireEffect;
-                    gunMuz = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Mage/MuzzleflashMageFire.prefab").WaitForCompletion();
+                    if (isAuthority)
+                    {
+                        if (swingEffectPrefab) swingEffectPrefab = fireEffect;
+                        else fireLoop = true;
+                    }
                     //tracerEffectPrefab = FireEmbers.tracerEffectPrefab;
-                    tracerEffectPrefab = GoldGatFire.tracerEffectPrefab;
+                    //RoR2/Base/Common/VFX/OmniExplosionVFXQuick.prefab
+                    tracerEffectPrefab = BayoArtVFX.fireTracer;
+                    gunEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Common/VFX/OmniExplosionVFXQuick.prefab").WaitForCompletion();
+                    gunSound = "Play_engi_R_turret_shot";
                 }
                 else
                 {
-                    if(swingEffectPrefab) swingEffectPrefab = elecEffect;
-                    loopEffectPrefab = elecEffect;
-                    gunMuz = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Mage/MuzzleflashMageLightning.prefab").WaitForCompletion();
+                    if (isAuthority)
+                    {
+                        if (swingEffectPrefab) swingEffectPrefab = elecEffect;
+                        else elecLoop = true;
+                    }
                     //tracerEffectPrefab = FireEmbers.tracerEffectPrefab;
-                    tracerEffectPrefab = FireLunarGuns.bulletTracerEffectPrefab;
-                    gunEffectPrefab = FireLunarGuns.bulletHitEffectPrefab;
+                    tracerEffectPrefab = BayoArtVFX.elecTracer;
+                    gunEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Commando/HitsparkCommandoShotgun.prefab").WaitForCompletion();
+                    gunSound = "Play_loader_R_shock";
+                    //gunSound = "Play_voidman_m1_shoot";
                 }
             }
             else
             {
-                if (controller.feetFire)
+                if (feetFire)
                 {
-                    if (swingEffectPrefab) swingEffectPrefab = fireEffect;
-                    loopEffectPrefab = fireEffect;
-                    gunMuz = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Mage/MuzzleflashMageFire.prefab").WaitForCompletion();
+                    if (isAuthority)
+                    {
+                        if (swingEffectPrefab) swingEffectPrefab = fireEffect;
+                        else fireLoop = true;
+                    }
                     //tracerEffectPrefab = FireEmbers.tracerEffectPrefab;
-                    tracerEffectPrefab = GoldGatFire.tracerEffectPrefab;
+                    //RoR2/Base/Common/VFX/OmniExplosionVFXQuick.prefab
+                    tracerEffectPrefab = BayoArtVFX.fireTracer;
+                    gunEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Common/VFX/OmniExplosionVFXQuick.prefab").WaitForCompletion();
+                    gunSound = "Play_engi_R_turret_shot";
                 }
                 else
                 {
-                    if (swingEffectPrefab) swingEffectPrefab = elecEffect;
-                    loopEffectPrefab = elecEffect;
-                    gunMuz = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Mage/MuzzleflashMageLightning.prefab").WaitForCompletion();
+                    if (isAuthority)
+                    {
+                        if (swingEffectPrefab) swingEffectPrefab = elecEffect;
+                        else elecLoop = true;
+                    }
                     //tracerEffectPrefab = FireEmbers.tracerEffectPrefab;
-                    tracerEffectPrefab = FireLunarGuns.bulletTracerEffectPrefab;
-                    gunEffectPrefab = FireLunarGuns.bulletHitEffectPrefab;
+                    tracerEffectPrefab = BayoArtVFX.elecTracer;
+                    gunEffectPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Commando/HitsparkCommandoShotgun.prefab").WaitForCompletion();
+                    gunSound = "Play_loader_R_shock";
+                    //gunSound = "Play_voidman_m1_shoot";
                 }
             }
+        }
+
+        private void DecidePlayVoice()
+        {
+            if(curSkin != BayoSurvivor.artSkin && Config.defaultVoice.Value == true)
+            {
+                playVoice = true;
+            }
+            if (curSkin == BayoSurvivor.artSkin && Config.artVoice.Value == true)
+            {
+                playVoice = true;
+            }
+        }
+
+        public override void OnSerialize(NetworkWriter writer)
+        {
+            base.OnSerialize(writer);
+            writer.Write(fireLoop);
+            writer.Write(elecLoop);
+            writer.Write(swingEffectPrefab);
+        }
+
+        public override void OnDeserialize(NetworkReader reader)
+        {
+            base.OnDeserialize(reader);
+            fireLoop = reader.ReadBoolean();
+            elecLoop = reader.ReadBoolean();
+            swingEffectPrefab = reader.ReadGameObject();
         }
     }
 }

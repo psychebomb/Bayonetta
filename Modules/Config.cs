@@ -22,6 +22,8 @@ namespace BayoMod.Modules
         public static ConfigEntry<bool> overlayOn;
         public static ConfigEntry<bool> tpFreeze;
         public static ConfigEntry<bool> footstepVfx;
+        public static ConfigEntry<bool> defaultVoice;
+        public static ConfigEntry<bool> artVoice;
 
         public enum LongTaunt
         {
@@ -79,6 +81,8 @@ namespace BayoMod.Modules
             overlayOn = BayoPlugin.instance.Config.Bind<bool>("01 - Misc Settings", "Witch time screen overlay", true, "Causes a screen overlay effect to occur during witch time when enabled.");
             tpFreeze = BayoPlugin.instance.Config.Bind<bool>("01 - Misc Settings", "Teleporter Freeze-Frame Event", true, "Activates a special freeze frame + emote after entering a teleporter when enabled.");
             footstepVfx = BayoPlugin.instance.Config.Bind<bool>("01 - Misc Settings", "Footstep VFX", true, "Plays special butterfly vfx every footstep when enabled.");
+            defaultVoice = BayoPlugin.instance.Config.Bind<bool>("01 - Misc Settings", "Default Voices", true, "Plays voiceclips for bayo's default skins when turned on.");
+            artVoice = BayoPlugin.instance.Config.Bind<bool>("01 - Misc Settings", "Artstyle Voices", false, "Plays voiceclips for bayo's artstyle skin when turned on.");
 
             hpStat = BayoPlugin.instance.Config.Bind<float>(new ConfigDefinition("02 - Base Stats", "Base HP"), 110f, new ConfigDescription("Bayonetta's base starting HP"));
             regenStat = BayoPlugin.instance.Config.Bind<float>(new ConfigDefinition("02 - Base Stats", "Base HP Regen"), 1f, new ConfigDescription("Bayonetta's base starting health regen"));

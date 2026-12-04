@@ -4,6 +4,7 @@ using BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates;
 using BayoMod.Characters.Survivors.Bayo.SkillStates.PunishStates;
 using UnityEngine.Networking;
 using BayoMod.Modules.Components;
+using BayoMod.Modules;
 
 namespace BayoMod.Survivors.Bayo.SkillStates.PunishStates
 {
@@ -214,7 +215,15 @@ namespace BayoMod.Survivors.Bayo.SkillStates.PunishStates
             if(isAuthority && stopwatch >= duration - 0.2f && !voiced)
             {
                 voiced = true;
-                Util.PlaySound("punishend", this.gameObject);
+                SkinDef curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
+                if (curSkin != BayoSurvivor.artSkin && Config.defaultVoice.Value == true)
+                {
+                    Util.PlaySound("punishend", this.gameObject);
+                }
+                if (curSkin == BayoSurvivor.artSkin && Config.artVoice.Value == true)
+                {
+                    Util.PlaySound("punishend", this.gameObject);
+                }
             }
 
             if (isAuthority && stopwatch >= duration)

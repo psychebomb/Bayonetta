@@ -38,12 +38,20 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates
 
         private BayoController bwc;
         protected bool hideWeapon = true;
+        protected bool ignoreDur = false;
         public override void OnEnter()
         {
             rootmotion = GetModelRootMotionAccumulator();
             flag1 = false;
             characterBody.hideCrosshair = true;
-            PlayAnimation(bodyName, animString, playbackString, animDuration);
+            if (ignoreDur)
+            {
+                PlayAnimation(bodyName, animString);
+            }
+            else
+            {
+                PlayAnimation(bodyName, animString, playbackString, animDuration);
+            }
             base.OnEnter();
 
             this.characterBody.isSprinting = false;

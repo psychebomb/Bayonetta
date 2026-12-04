@@ -114,9 +114,11 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.PunishStates
             }
 
             PlayAnimation("Body", animName);
-            Util.PlaySound("grabstart", this.gameObject);
 
             base.OnEnter();
+
+            if (playVoice) Util.PlaySound("grabstart", this.gameObject);
+            else Util.PlaySound("grabstarta", this.gameObject);
 
         }
         public override void FixedUpdate()

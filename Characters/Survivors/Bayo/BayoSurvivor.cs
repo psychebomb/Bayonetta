@@ -42,7 +42,7 @@ namespace BayoMod.Survivors.Bayo
             bodyNameToken = BAYO_PREFIX + "NAME",
             subtitleNameToken = BAYO_PREFIX + "SUBTITLE",
 
-            characterPortrait = assetBundle.LoadAsset<Sprite>("texBayoIcon").texture,
+            characterPortrait = assetBundle.LoadAsset<Sprite>("texBayoArtIcon").texture,
             bodyColor = Color.red,
             sortPosition = 1219,
 
@@ -188,7 +188,7 @@ namespace BayoMod.Survivors.Bayo
             bodyPrefab.AddComponent<UIController>();
             bodyPrefab.AddComponent<BayoCameraController>();
             prefabCharacterModel.gameObject.AddComponent<BayoAnimationEvents>();
-            displayPrefab.transform.Find("DistantSound").gameObject.GetComponent<RTPCController>().akSoundString = "select";
+            //displayPrefab.transform.Find("DistantSound").gameObject.GetComponent<RTPCController>().akSoundString = "select";
             displayPrefab.gameObject.AddComponent<RandomAnimSelect>();
             //prefabCharacterModel.gameObject.GetComponent<FootstepHandler>().footstepDustPrefab = assetBundle.LoadAsset<GameObject>("footstep");
 
@@ -534,108 +534,10 @@ namespace BayoMod.Survivors.Bayo
 
             List<SkinDef> skins = new List<SkinDef>();
 
-            #region DefaultSkin
-            //this creates a SkinDef with all default fields
-            defaultSkin = Modules.Skins.CreateSkinDef(BAYO_PREFIX + "BAYO1_SKIN_NAME",
-                assetBundle.LoadAsset<Sprite>("texMainSkin"),
-                defaultRendererinfos,
-                prefabCharacterModel.gameObject);
-
-            //these are your Mesh Replacements. The order here is based on your CustomRendererInfos from earlier
-            //pass in meshes as they are named in your assetbundle
-            //currently not needed as with only 1 skin they will simply take the default meshes
-            //uncomment this when you have another skin
-            defaultSkin.skinDefParams.meshReplacements = Modules.Skins.getMeshReplacements(assetBundle, defaultRendererinfos,
-                "Body",
-                "GunsFeet",
-                "GunsHands",
-                "LHandGun",
-                "RHandGun",
-                "LHandOpen",
-                "RHandOpen",
-                "Sleeves",
-                "Hairrr");
-
-            defaultSkin.skinDefParams.rendererInfos[0].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("body1_nody") : assetBundle.LoadMaterial("body1");
-            defaultSkin.skinDefParams.rendererInfos[1].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("guns_nody") : assetBundle.LoadMaterial("guns");
-            defaultSkin.skinDefParams.rendererInfos[2].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("guns_nody") : assetBundle.LoadMaterial("guns");
-
-            defaultSkin.skinDefParams.gameObjectActivations = new SkinDefParams.GameObjectActivation[]
-{
-                new SkinDefParams.GameObjectActivation
-                {
-                    gameObject = childLocator.FindChildGameObject("Chest"),
-                    shouldActivate = false
-                    
-                },
-                new SkinDefParams.GameObjectActivation
-                {
-                    gameObject = childLocator.FindChildGameObject("Sleeves"),
-                    shouldActivate = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible)? false : true
-                }
-};
-
-            //add new skindef to our list of skindefs. this is what we'll be passing to the SkinController
-            skins.Add(defaultSkin);
-            #endregion
-
-            //uncomment this when you have a mastery skin
-            #region MasterySkin
-            
-            //creating a new skindef as we did before
-            masterySkin = Modules.Skins.CreateSkinDef(BAYO_PREFIX + "BAYO2_SKIN_NAME",
-                assetBundle.LoadAsset<Sprite>("texFamedSkin"),
-                defaultRendererinfos,
-                prefabCharacterModel.gameObject);
-
-            //adding the mesh replacements as above. 
-            //if you don't want to replace the mesh (for example, you only want to replace the material), pass in null so the order is preserved
-            masterySkin.skinDefParams.meshReplacements = Modules.Skins.getMeshReplacements(assetBundle, defaultRendererinfos,
-                "Body2",
-                "LiB_Feet",
-                "LiB_Hands",
-                "LHGun2",
-                "RHGun2",
-                "LHOpen2",
-                "RHOpen2",
-                null,
-                null);
-
-            //masterySkin has a new set of RendererInfos (based on default rendererinfos)
-            //you can simply access the RendererInfos' materials and set them to the new materials for your skin.
-            masterySkin.skinDefParams.rendererInfos[0].defaultMaterial = assetBundle.LoadMaterial("famedbody");
-            masterySkin.skinDefParams.rendererInfos[1].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("lib_nody"): assetBundle.LoadMaterial("lib");
-            masterySkin.skinDefParams.rendererInfos[2].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("lib_nody") : assetBundle.LoadMaterial("lib");
-            masterySkin.skinDefParams.rendererInfos[3].defaultMaterial = assetBundle.LoadMaterial("famedbody");
-            masterySkin.skinDefParams.rendererInfos[4].defaultMaterial = assetBundle.LoadMaterial("famedbody");
-            masterySkin.skinDefParams.rendererInfos[5].defaultMaterial = assetBundle.LoadMaterial("famedbody");
-            masterySkin.skinDefParams.rendererInfos[6].defaultMaterial = assetBundle.LoadMaterial("famedbody");
-            masterySkin.skinDefParams.rendererInfos[7].defaultMaterial = assetBundle.LoadMaterial("hairrr");
-
-            //here's a barebones example of using gameobjectactivations that could probably be streamlined or rewritten entirely, truthfully, but it works
-            masterySkin.skinDefParams.gameObjectActivations = new SkinDefParams.GameObjectActivation[]
-            {
-                new SkinDefParams.GameObjectActivation
-                {
-                    gameObject = childLocator.FindChildGameObject("Sleeves"),
-                    shouldActivate = false,
-                },
-                new SkinDefParams.GameObjectActivation
-                {
-                    gameObject = childLocator.FindChildGameObject("Chest"),
-                    shouldActivate = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible)? false : true
-                }
-            };
-            //simply find an object on your child locator you want to activate/deactivate and set if you want to activate/deacitvate it with this skin
-
-            skins.Add(masterySkin);
-
-            #endregion
-
             #region artsyle skin
 
             artSkin = Modules.Skins.CreateSkinDef(BAYO_PREFIX + "ART_SKIN_NAME",
-                assetBundle.LoadAsset<Sprite>("texMainSkin"),
+                assetBundle.LoadAsset<Sprite>("texArtSkin"),
                 defaultRendererinfos,
                 prefabCharacterModel.gameObject);
 
@@ -688,7 +590,104 @@ namespace BayoMod.Survivors.Bayo
             };
             //simply find an object on your child locator you want to activate/deactivate and set if you want to activate/deacitvate it with this skin
 
-            //skins.Add(artSkin);
+            skins.Add(artSkin);
+
+            #endregion
+
+            #region DefaultSkin
+            //this creates a SkinDef with all default fields
+            defaultSkin = Modules.Skins.CreateSkinDef(BAYO_PREFIX + "BAYO1_SKIN_NAME",
+                assetBundle.LoadAsset<Sprite>("texMainSkin"),
+                defaultRendererinfos,
+                prefabCharacterModel.gameObject);
+
+            //these are your Mesh Replacements. The order here is based on your CustomRendererInfos from earlier
+            //pass in meshes as they are named in your assetbundle
+            //currently not needed as with only 1 skin they will simply take the default meshes
+            //uncomment this when you have another skin
+            defaultSkin.skinDefParams.meshReplacements = Modules.Skins.getMeshReplacements(assetBundle, defaultRendererinfos,
+                "Body",
+                "GunsFeet",
+                "GunsHands",
+                "LHandGun",
+                "RHandGun",
+                "LHandOpen",
+                "RHandOpen",
+                "Sleeves",
+                "Hairrr");
+
+            defaultSkin.skinDefParams.rendererInfos[0].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("body1_nody") : assetBundle.LoadMaterial("body1");
+            defaultSkin.skinDefParams.rendererInfos[1].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("guns_nody") : assetBundle.LoadMaterial("guns");
+            defaultSkin.skinDefParams.rendererInfos[2].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("guns_nody") : assetBundle.LoadMaterial("guns");
+
+            defaultSkin.skinDefParams.gameObjectActivations = new SkinDefParams.GameObjectActivation[]
+{
+                new SkinDefParams.GameObjectActivation
+                {
+                    gameObject = childLocator.FindChildGameObject("Chest"),
+                    shouldActivate = false
+                    
+                },
+                new SkinDefParams.GameObjectActivation
+                {
+                    gameObject = childLocator.FindChildGameObject("Sleeves"),
+                    shouldActivate = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible)? false : true
+                }
+};
+
+            //add new skindef to our list of skindefs. this is what we'll be passing to the SkinController
+            skins.Add(defaultSkin);
+            #endregion
+
+            #region MasterySkin
+            
+            //creating a new skindef as we did before
+            masterySkin = Modules.Skins.CreateSkinDef(BAYO_PREFIX + "BAYO2_SKIN_NAME",
+                assetBundle.LoadAsset<Sprite>("texFamedSkin"),
+                defaultRendererinfos,
+                prefabCharacterModel.gameObject);
+
+            //adding the mesh replacements as above. 
+            //if you don't want to replace the mesh (for example, you only want to replace the material), pass in null so the order is preserved
+            masterySkin.skinDefParams.meshReplacements = Modules.Skins.getMeshReplacements(assetBundle, defaultRendererinfos,
+                "Body2",
+                "LiB_Feet",
+                "LiB_Hands",
+                "LHGun2",
+                "RHGun2",
+                "LHOpen2",
+                "RHOpen2",
+                null,
+                null);
+
+            //masterySkin has a new set of RendererInfos (based on default rendererinfos)
+            //you can simply access the RendererInfos' materials and set them to the new materials for your skin.
+            masterySkin.skinDefParams.rendererInfos[0].defaultMaterial = assetBundle.LoadMaterial("famedbody");
+            masterySkin.skinDefParams.rendererInfos[1].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("lib_nody"): assetBundle.LoadMaterial("lib");
+            masterySkin.skinDefParams.rendererInfos[2].defaultMaterial = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible) ? assetBundle.LoadMaterial("lib_nody") : assetBundle.LoadMaterial("lib");
+            masterySkin.skinDefParams.rendererInfos[3].defaultMaterial = assetBundle.LoadMaterial("famedbody");
+            masterySkin.skinDefParams.rendererInfos[4].defaultMaterial = assetBundle.LoadMaterial("famedbody");
+            masterySkin.skinDefParams.rendererInfos[5].defaultMaterial = assetBundle.LoadMaterial("famedbody");
+            masterySkin.skinDefParams.rendererInfos[6].defaultMaterial = assetBundle.LoadMaterial("famedbody");
+            masterySkin.skinDefParams.rendererInfos[7].defaultMaterial = assetBundle.LoadMaterial("hairrr");
+
+            //here's a barebones example of using gameobjectactivations that could probably be streamlined or rewritten entirely, truthfully, but it works
+            masterySkin.skinDefParams.gameObjectActivations = new SkinDefParams.GameObjectActivation[]
+            {
+                new SkinDefParams.GameObjectActivation
+                {
+                    gameObject = childLocator.FindChildGameObject("Sleeves"),
+                    shouldActivate = false,
+                },
+                new SkinDefParams.GameObjectActivation
+                {
+                    gameObject = childLocator.FindChildGameObject("Chest"),
+                    shouldActivate = (Modules.Config.boneOptimization.Value == Modules.Config.OptBones.Dynamic_Off_Not_Visible)? false : true
+                }
+            };
+            //simply find an object on your child locator you want to activate/deactivate and set if you want to activate/deacitvate it with this skin
+
+            skins.Add(masterySkin);
 
             #endregion
 
@@ -803,10 +802,13 @@ namespace BayoMod.Survivors.Bayo
                 switch (loadout.bodyLoadoutManager.GetSkinIndex(bayoIndex))
                 {
                     case 1:
+                        self.survivorIcon.texture = assetBundle.LoadAsset<Sprite>("texBayoIcon").texture;
+                        break;
+                    case 2:
                         self.survivorIcon.texture = assetBundle.LoadAsset<Sprite>("texBayo2Icon").texture;
                         break;
                     default:
-                        self.survivorIcon.texture = assetBundle.LoadAsset<Sprite>("texBayoIcon").texture;
+                        self.survivorIcon.texture = assetBundle.LoadAsset<Sprite>("texBayoArtIcon").texture;
                         break;
                 }
             }

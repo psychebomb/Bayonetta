@@ -1,6 +1,7 @@
 ﻿using BayoMod.Characters.Survivors.Bayo.SkillStates.Emotes;
 using BayoMod.Characters.Survivors.Bayo.SkillStates.M1;
 using BayoMod.Characters.Survivors.Bayo.SkillStates.M1_Alt;
+using BayoMod.Modules;
 using BayoMod.Modules.Components;
 using EntityStates;
 using R2API;
@@ -50,10 +51,12 @@ namespace BayoMod.Survivors.Bayo.SkillStates
         private float armorTime;
         private bool buffDone = false;
         public bool useAlt = false;
+        private bool playVoice = false;
 
         public override void OnEnter()
         {
             base.OnEnter();
+            DecidePlayVoice();
             animator = GetModelAnimator();
             CreateCamera();
 
@@ -92,7 +95,7 @@ namespace BayoMod.Survivors.Bayo.SkillStates
             previousPosition = transform.position - b;
 
             PlayAnimation("Body", "Roll", "Roll.playbackRate", duration);
-            Util.PlaySound(dodgeSoundString, gameObject);
+            if (playVoice) Util.PlaySound(dodgeSoundString, gameObject);
             Util.PlaySound("evade", gameObject);
 
             baseSpeed = 7f;
@@ -265,7 +268,7 @@ namespace BayoMod.Survivors.Bayo.SkillStates
             if (cancel) PlayAnimation("FullBody, Override", "BufferEmpty");
             if (evadeDone && NetworkServer.active)
             {
-                Util.PlaySound("wtv", this.gameObject);
+                if (playVoice) Util.PlaySound("wtv", this.gameObject);
                 if (rlyGoodTiming)
                 {
                     for (int k = 1; k <= wtDurP; k++)
@@ -412,5 +415,18 @@ namespace BayoMod.Survivors.Bayo.SkillStates
             dodgeCam.data.idealLocalCameraPos = new Vector3(0f, -1f, -5f);
             cameraParams = dodgeCam;
         }
+        private void DecidePlayVoice()
+        {
+            SkinDef curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
+            if (curSkin != BayoSurvivor.artSkin && Config.defaultVoice.Value == true)
+            {
+                playVoice = true;
+            }
+            if (curSkin == BayoSurvivor.artSkin && Config.artVoice.Value == true)
+            {
+                playVoice = true;
+            }
+        }
+
     }
 }

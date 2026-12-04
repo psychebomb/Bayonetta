@@ -1,7 +1,9 @@
-﻿using RoR2;
+﻿using BayoMod.Survivors.Bayo;
+using BayoMod.Survivors.Bayo.Components;
+using RoR2;
+using RoR2.EntityLogic;
 using RoR2.Projectile;
 using UnityEngine;
-using RoR2.EntityLogic;
 
 namespace BayoMod.Modules.Components
 {
@@ -14,17 +16,40 @@ namespace BayoMod.Modules.Components
         private ProjectileOverlapAttack poa;
         private ShakeEmitter shakeEmitter;
 
+        private string sound = "weave";
+        private string esound = "elecweave";
+        private string fsound = "fireweave";
+
         private bool fired = false;
+
+        public enum HandType
+        {
+            regular,
+            fire,
+            elec,
+
+        }
+        public HandType handType = HandType.regular;
         //private int id = 0;
 
         void Start()
         {
             poa = GetComponent<ProjectileOverlapAttack>();
-            poa.enabled = false;
             timer = GetComponent<Timer>();
             shakeEmitter = GetComponent<ShakeEmitter>();
             shakeEmitter.enabled = false;
             //id = mat.GetTexturePropertyNameIDs()[0];
+            poa.enabled = false;
+
+            switch (handType)
+            {
+                case HandType.fire:
+                    sound = fsound;
+                    break;
+                case HandType.elec:
+                    sound = esound;
+                    break;
+            }
         }
 
         // Update is called once per frame
@@ -34,8 +59,8 @@ namespace BayoMod.Modules.Components
             {
                 if (!fired)
                 {
-                    Util.PlaySound("weave", this.gameObject);
                     fired = true;
+                    Util.PlaySound(sound, this.gameObject);
                 }
                 poa.enabled = true;
                 shakeEmitter.enabled = true;

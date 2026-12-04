@@ -1,4 +1,5 @@
 ﻿using BayoMod.Characters.Survivors.Bayo.SkillStates.BaseStates;
+using BayoMod.Modules;
 using BayoMod.Survivors.Bayo;
 using RoR2;
 using UnityEngine;
@@ -26,7 +27,15 @@ namespace BayoMod.Characters.Survivors.Bayo.SkillStates.Emotes
             base.FixedUpdate();
             if (fixedAge > 0.33f && !voiced)
             {
-                Util.PlaySound("ktaunt", this.gameObject);
+                SkinDef curSkin = SkinCatalog.FindCurrentSkinDefForBodyInstance(this.characterBody.gameObject);
+                if (curSkin != BayoSurvivor.artSkin && Config.defaultVoice.Value == true)
+                {
+                    Util.PlaySound("ktaunt", this.gameObject);
+                }
+                if (curSkin == BayoSurvivor.artSkin && Config.artVoice.Value == true)
+                {
+                    Util.PlaySound("ktaunt", this.gameObject);
+                }
                 voiced = true;
             }
 
